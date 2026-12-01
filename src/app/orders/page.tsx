@@ -165,7 +165,7 @@ export default function SellerManageOrdersPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedOrder(null)}
-                  style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                  style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                   className="px-4 py-2 rounded-full text-xs font-black flex items-center gap-1.5 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
@@ -231,7 +231,7 @@ export default function SellerManageOrdersPage() {
                         <button
                           type="button"
                           onClick={() => showToast(`Chat opened with ${selectedOrder.buyerName}`)}
-                          className="text-[#0e0f89] font-bold hover:underline cursor-pointer flex items-center gap-1"
+                          className="text-[#004aad] font-bold hover:underline cursor-pointer flex items-center gap-1"
                         >
                           <MessageSquare className="w-3.5 h-3.5" />
                           <span>Contact Buyer: {selectedOrder.buyerName}</span>
@@ -292,7 +292,7 @@ export default function SellerManageOrdersPage() {
                             />
                           </td>
                           <td className="py-3 px-4 space-y-0.5 max-w-xs">
-                            <p className="font-bold text-[#0e0f89]">{selectedOrder.productTitle}</p>
+                            <p className="font-bold text-[#004aad]">{selectedOrder.productTitle}</p>
                             <span className="text-[11px] text-slate-500 block">
                               ID: {selectedOrder.asinOrHsn} • SKU: {selectedOrder.sku}
                             </span>
@@ -335,7 +335,7 @@ export default function SellerManageOrdersPage() {
                   <button
                     type="button"
                     onClick={() => showToast("Seller note saved")}
-                    style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                    style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                     className="w-full py-2 rounded-lg text-xs font-black cursor-pointer"
                   >
                     Save Note
@@ -367,7 +367,7 @@ export default function SellerManageOrdersPage() {
                   onClick={() => setSellerChannel("B2B")}
                   style={
                     sellerChannel === "B2B"
-                      ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                      ? { backgroundColor: "#004aad", color: "#ffffff" }
                       : { backgroundColor: "transparent", color: "#64748b", opacity: 0.65 }
                   }
                   className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-black transition cursor-pointer"
@@ -381,7 +381,7 @@ export default function SellerManageOrdersPage() {
                   onClick={() => setSellerChannel("B2C")}
                   style={
                     sellerChannel === "B2C"
-                      ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                      ? { backgroundColor: "#004aad", color: "#ffffff" }
                       : { backgroundColor: "transparent", color: "#64748b", opacity: 0.65 }
                   }
                   className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-black transition cursor-pointer"
@@ -403,7 +403,7 @@ export default function SellerManageOrdersPage() {
                       onClick={() => setStatusTab(tab)}
                       className={`pb-3 text-xs sm:text-sm font-bold border-b-2 cursor-pointer transition ${
                         statusTab === tab
-                          ? "border-[#0e0f89] text-[#0e0f89] font-black"
+                          ? "border-[#004aad] text-[#004aad] font-black"
                           : "border-transparent text-slate-600 hover:text-slate-900"
                       }`}
                     >
@@ -420,7 +420,7 @@ export default function SellerManageOrdersPage() {
                       placeholder="Order ID, Buyer or Product..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 w-56 focus:outline-none focus:border-[#0e0f89]"
+                      className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 w-56 focus:outline-none focus:border-[#004aad]"
                     />
                   </div>
                   <button
@@ -456,22 +456,22 @@ export default function SellerManageOrdersPage() {
                     <div className="space-y-1.5">
                       <span className="font-bold text-slate-700 block">Sales channel</span>
                       <label className="flex items-center gap-2 text-slate-600 cursor-pointer">
-                        <input type="checkbox" defaultChecked className="accent-[#0e0f89]" />
+                        <input type="checkbox" defaultChecked className="accent-[#004aad]" />
                         <span>1PLACEE Business</span>
                       </label>
                       <label className="flex items-center gap-2 text-slate-600 cursor-pointer">
-                        <input type="checkbox" defaultChecked className="accent-[#0e0f89]" />
+                        <input type="checkbox" defaultChecked className="accent-[#004aad]" />
                         <span>1PLACEE Retail</span>
                       </label>
                     </div>
                     <div className="space-y-1.5 pt-2 border-t border-slate-200">
                       <span className="font-bold text-slate-700 block">Order type</span>
                       <label className="flex items-center gap-2 text-slate-600 cursor-pointer">
-                        <input type="checkbox" className="accent-[#0e0f89]" />
+                        <input type="checkbox" className="accent-[#004aad]" />
                         <span>Subscribe &amp; Save</span>
                       </label>
                       <label className="flex items-center gap-2 text-slate-600 cursor-pointer">
-                        <input type="checkbox" defaultChecked className="accent-[#0e0f89]" />
+                        <input type="checkbox" defaultChecked className="accent-[#004aad]" />
                         <span>Business customer</span>
                       </label>
                     </div>
@@ -509,7 +509,7 @@ export default function SellerManageOrdersPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedOrder(order)}
-                                className="font-mono font-bold text-[#0e0f89] hover:underline cursor-pointer block text-left"
+                                className="font-mono font-bold text-[#004aad] hover:underline cursor-pointer block text-left"
                               >
                                 {order.id}
                               </button>
@@ -536,7 +536,7 @@ export default function SellerManageOrdersPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedOrder(order)}
-                                className="font-bold text-[#0e0f89] hover:underline text-left cursor-pointer line-clamp-2"
+                                className="font-bold text-[#004aad] hover:underline text-left cursor-pointer line-clamp-2"
                               >
                                 {order.productTitle}
                               </button>
@@ -565,7 +565,7 @@ export default function SellerManageOrdersPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedOrder(order)}
-                                style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                                style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                                 className="w-full px-3 py-1.5 rounded-lg text-[11px] font-black cursor-pointer"
                               >
                                 Order Details

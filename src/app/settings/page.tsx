@@ -85,7 +85,7 @@ export default function SettingsPage() {
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
-              style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+              style={{ backgroundColor: "#004aad", color: "#ffffff" }}
               className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
             >
               <Settings className="w-5 h-5" />
@@ -132,7 +132,7 @@ export default function SettingsPage() {
                   onClick={() => setActiveSection(item.id)}
                   style={
                     isActive
-                      ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                      ? { backgroundColor: "#004aad", color: "#ffffff" }
                       : { backgroundColor: "transparent", color: "#334155" }
                   }
                   className={`w-full text-left px-4 py-2.5 rounded-xl text-xs sm:text-[13px] flex items-center gap-3 cursor-pointer transition ${
@@ -220,7 +220,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => showToast("Profile details saved successfully!")}
-                  style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                  style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                   className="px-6 py-2.5 rounded-xl text-xs font-black cursor-pointer shadow-sm"
                 >
                   Save Profile Changes
@@ -250,7 +250,7 @@ export default function SettingsPage() {
                       type="checkbox"
                       checked={autoGstItc}
                       onChange={(e) => setAutoGstItc(e.target.checked)}
-                      className="w-4 h-4 accent-[#0e0f89]"
+                      className="w-4 h-4 accent-[#004aad]"
                     />
                   </label>
 
@@ -263,7 +263,7 @@ export default function SettingsPage() {
                       type="checkbox"
                       checked={requirePoNumber}
                       onChange={(e) => setRequirePoNumber(e.target.checked)}
-                      className="w-4 h-4 accent-[#0e0f89]"
+                      className="w-4 h-4 accent-[#004aad]"
                     />
                   </label>
                 </div>
@@ -293,7 +293,7 @@ export default function SettingsPage() {
                           onClick={() => setTextSize(sz)}
                           style={
                             textSize === sz
-                              ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                              ? { backgroundColor: "#004aad", color: "#ffffff" }
                               : { backgroundColor: "#f8fafc", color: "#334155" }
                           }
                           className="px-4 py-2 rounded-xl border border-slate-200 font-bold capitalize cursor-pointer"
@@ -317,7 +317,7 @@ export default function SettingsPage() {
                           onClick={() => setThemeMode(th.id as "light" | "contrast")}
                           style={
                             themeMode === th.id
-                              ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                              ? { backgroundColor: "#004aad", color: "#ffffff" }
                               : { backgroundColor: "#f8fafc", color: "#334155" }
                           }
                           className="px-4 py-2 rounded-xl border border-slate-200 font-bold cursor-pointer"
@@ -344,7 +344,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => showToast("Appearance preferences applied!")}
-                  style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                  style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                   className="px-6 py-2.5 rounded-xl text-xs font-black cursor-pointer"
                 >
                   Apply Appearance
@@ -372,7 +372,7 @@ export default function SettingsPage() {
                       onClick={() => setOrdersMode("B2B")}
                       style={
                         ordersMode === "B2B"
-                          ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                          ? { backgroundColor: "#004aad", color: "#ffffff" }
                           : { backgroundColor: "transparent", color: "#64748b" }
                       }
                       className="px-3.5 py-1.5 rounded-lg text-xs font-black cursor-pointer transition"
@@ -384,7 +384,7 @@ export default function SettingsPage() {
                       onClick={() => setOrdersMode("B2C")}
                       style={
                         ordersMode === "B2C"
-                          ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                          ? { backgroundColor: "#004aad", color: "#ffffff" }
                           : { backgroundColor: "transparent", color: "#64748b" }
                       }
                       className="px-3.5 py-1.5 rounded-lg text-xs font-black cursor-pointer transition"
@@ -405,7 +405,7 @@ export default function SettingsPage() {
                             onClick={() => setB2bOrderTab(tab)}
                             className={`pb-2.5 text-xs font-bold border-b-2 whitespace-nowrap cursor-pointer ${
                               b2bOrderTab === tab
-                                ? "border-[#0e0f89] text-[#0e0f89] font-black"
+                                ? "border-[#004aad] text-[#004aad] font-black"
                                 : "border-transparent text-slate-500"
                             }`}
                           >
@@ -478,7 +478,7 @@ export default function SettingsPage() {
                               <button
                                 type="button"
                                 onClick={() => showToast(`Action triggered for ${order.id}`)}
-                                style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                                style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                                 className="px-3 py-1.5 rounded-lg text-xs font-black cursor-pointer"
                               >
                                 {order.status === "Unpaid" ? "Pay Now" : "Track"}
@@ -498,7 +498,7 @@ export default function SettingsPage() {
                           onClick={() => setB2cOrderTab(t)}
                           className={`pb-2.5 text-xs font-bold border-b-2 whitespace-nowrap cursor-pointer ${
                             b2cOrderTab === t
-                              ? "border-[#0e0f89] text-[#0e0f89] font-black"
+                              ? "border-[#004aad] text-[#004aad] font-black"
                               : "border-transparent text-slate-500"
                           }`}
                         >
@@ -552,13 +552,13 @@ export default function SettingsPage() {
                                 >
                                   {order.status}
                                 </span>
-                                <p className="text-xs font-bold text-[#0e0f89] mt-0.5">{order.title}</p>
+                                <p className="text-xs font-bold text-[#004aad] mt-0.5">{order.title}</p>
                               </div>
                             </div>
                             <button
                               type="button"
                               onClick={() => showToast(`Added "${order.title}" back to Cart`)}
-                              style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                              style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                               className="px-4 py-2 rounded-full text-xs font-black cursor-pointer"
                             >
                               Buy it again
@@ -585,7 +585,7 @@ export default function SettingsPage() {
                   </div>
                   <Link
                     href="/wishlist"
-                    style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                    style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                     className="px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5"
                   >
                     <span>View Saved Lists</span>
@@ -640,7 +640,7 @@ export default function SettingsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                   <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-200">
                     <span className="text-slate-600 block">Total Spend (Nov 2026)</span>
-                    <strong className="text-xl font-black text-[#0e0f89]">₹1,91,220</strong>
+                    <strong className="text-xl font-black text-[#004aad]">₹1,91,220</strong>
                   </div>
                   <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200">
                     <span className="text-slate-600 block">GST ITC Claimed</span>

@@ -141,7 +141,7 @@ export default function B2BSubcategoryListingPage() {
       <main className="flex-1 max-w-[1440px] mx-auto w-full px-4 sm:px-6 py-6 space-y-5">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-          <Link href="/b2b" className="hover:text-[#0e0f89] transition">
+          <Link href="/b2b" className="hover:text-[#004aad] transition">
             1PLACEE B2B Hub
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -169,7 +169,7 @@ export default function B2BSubcategoryListingPage() {
             className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-5 shrink-0 hidden md:block"
           >
             <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-              <SlidersHorizontal className="w-4 h-4 text-[#0e0f89]" />
+              <SlidersHorizontal className="w-4 h-4 text-[#004aad]" />
               <span className="text-sm font-black text-slate-900">Filters</span>
             </div>
 
@@ -183,8 +183,8 @@ export default function B2BSubcategoryListingPage() {
                   <li key={sc}>
                     <Link
                       href={`/b2b/listing/${encodeURIComponent(sc.toLowerCase().replace(/\s+/g, "-"))}?title=${encodeURIComponent(sc)}`}
-                      className={`block py-1 hover:text-[#0e0f89] transition ${
-                        i === 0 ? "font-black text-[#0e0f89]" : "font-medium"
+                      className={`block py-1 hover:text-[#004aad] transition ${
+                        i === 0 ? "font-black text-[#004aad]" : "font-medium"
                       }`}
                     >
                       {sc}
@@ -204,7 +204,7 @@ export default function B2BSubcategoryListingPage() {
                   type="checkbox"
                   checked={tradeAssuranceOnly}
                   onChange={(e) => setTradeAssuranceOnly(e.target.checked)}
-                  className="accent-[#0e0f89]"
+                  className="accent-[#004aad]"
                 />
                 <span className="font-semibold">Trade Assurance</span>
               </label>
@@ -213,7 +213,7 @@ export default function B2BSubcategoryListingPage() {
                   type="checkbox"
                   checked={verifiedOnly}
                   onChange={(e) => setVerifiedOnly(e.target.checked)}
-                  className="accent-[#0e0f89]"
+                  className="accent-[#004aad]"
                 />
                 <span className="font-semibold">Verified Supplier</span>
               </label>
@@ -229,7 +229,7 @@ export default function B2BSubcategoryListingPage() {
                   type="checkbox"
                   checked={paidSampleOnly}
                   onChange={(e) => setPaidSampleOnly(e.target.checked)}
-                  className="accent-[#0e0f89]"
+                  className="accent-[#004aad]"
                 />
                 <span className="font-semibold">Paid samples</span>
               </label>
@@ -253,7 +253,7 @@ export default function B2BSubcategoryListingPage() {
                   onClick={() =>
                     setAppliedMaxMoq(maxMoq ? parseInt(maxMoq, 10) : null)
                   }
-                  style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                  style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                   className="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer"
                 >
                   OK
@@ -294,7 +294,7 @@ export default function B2BSubcategoryListingPage() {
                           );
                         }
                       }}
-                      className="accent-[#0e0f89]"
+                      className="accent-[#004aad]"
                     />
                     <span>{c}</span>
                   </label>
@@ -321,11 +321,11 @@ export default function B2BSubcategoryListingPage() {
                   {openAttr === attr && (
                     <div className="pt-1.5 pl-1 space-y-1 text-[11px] text-slate-600">
                       <label className="flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" className="accent-[#0e0f89]" />
+                        <input type="checkbox" className="accent-[#004aad]" />
                         <span>Standard Commercial</span>
                       </label>
                       <label className="flex items-center gap-1.5 cursor-pointer">
-                        <input type="checkbox" className="accent-[#0e0f89]" />
+                        <input type="checkbox" className="accent-[#004aad]" />
                         <span>Heavy-Duty Industrial</span>
                       </label>
                     </div>
@@ -348,17 +348,17 @@ export default function B2BSubcategoryListingPage() {
                 <Link
                   key={idx}
                   href={`/b2b/product/${item.id}`}
-                  className="bg-white rounded-2xl border border-slate-200 p-3.5 hover:shadow-md hover:border-[#0e0f89] transition flex flex-col justify-between group"
+                  className="bg-white rounded-2xl border border-slate-200 p-3.5 hover:shadow-md hover:border-[#004aad] transition flex flex-col justify-between group"
                 >
                   <div>
                     <div className="w-full h-44 rounded-xl bg-slate-50 border border-slate-100 flex flex-col items-center justify-center p-4 text-center">
-                      <Package className="w-12 h-12 text-[#0e0f89] opacity-80 group-hover:scale-110 transition-transform" />
+                      <Package className="w-12 h-12 text-[#004aad] opacity-80 group-hover:scale-110 transition-transform" />
                       <span className="text-[11px] font-bold text-slate-500 mt-2 line-clamp-1">
                         {displayTitle}
                       </span>
                     </div>
 
-                    <h3 className="text-xs sm:text-[13px] font-bold text-slate-800 line-clamp-2 mt-3 group-hover:text-[#0e0f89] leading-snug">
+                    <h3 className="text-xs sm:text-[13px] font-bold text-slate-800 line-clamp-2 mt-3 group-hover:text-[#004aad] leading-snug">
                       {item.title}
                     </h3>
 

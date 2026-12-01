@@ -62,7 +62,7 @@ export default function B2BProductDetailPage() {
   const colors = [
     { name: "Metallic Silver", hex: "#94a3b8" },
     { name: "Matte Black", hex: "#1e293b" },
-    { name: "Royal Blue", hex: "#0e0f89" },
+    { name: "Royal Blue", hex: "#004aad" },
   ];
 
   const supplierName = product.supplierName || "Ningbo MH Industry Co., Ltd.";
@@ -76,7 +76,7 @@ export default function B2BProductDetailPage() {
       <main className="flex-1 max-w-[1440px] mx-auto w-full px-4 sm:px-6 py-6 space-y-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-          <Link href="/b2b" className="hover:text-[#0e0f89] transition">
+          <Link href="/b2b" className="hover:text-[#004aad] transition">
             1PLACEE B2B Hub
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -104,7 +104,7 @@ export default function B2BProductDetailPage() {
                       onClick={() => setMediaTab("photos")}
                       className={`w-14 h-14 rounded-xl border p-1 bg-slate-50 flex items-center justify-center overflow-hidden cursor-pointer transition ${
                         idx === 0
-                          ? "border-[#0e0f89] ring-2 ring-blue-100"
+                          ? "border-[#004aad] ring-2 ring-blue-100"
                           : "border-slate-200 hover:border-slate-400"
                       }`}
                     >
@@ -142,7 +142,7 @@ export default function B2BProductDetailPage() {
                     />
                   ) : (
                     <div className="flex flex-col items-center justify-center text-center gap-2 text-slate-500">
-                      <div className="w-14 h-14 rounded-full bg-[#0e0f89] text-white flex items-center justify-center shadow-md">
+                      <div className="w-14 h-14 rounded-full bg-[#004aad] text-white flex items-center justify-center shadow-md">
                         <Play className="w-6 h-6 ml-0.5" />
                       </div>
                       <span className="text-xs font-bold text-slate-700">
@@ -163,7 +163,7 @@ export default function B2BProductDetailPage() {
                   onClick={() => setMediaTab("photos")}
                   className={`px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer transition ${
                     mediaTab === "photos"
-                      ? "bg-[#0e0f89] text-white shadow-xs"
+                      ? "bg-[#004aad] text-white shadow-xs"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -175,7 +175,7 @@ export default function B2BProductDetailPage() {
                   onClick={() => setMediaTab("video")}
                   className={`px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer transition ${
                     mediaTab === "video"
-                      ? "bg-[#0e0f89] text-white shadow-xs"
+                      ? "bg-[#004aad] text-white shadow-xs"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -189,7 +189,7 @@ export default function B2BProductDetailPage() {
             <div className="bg-gradient-to-br from-blue-50/70 to-white rounded-2xl border border-blue-100 p-4 shadow-2xs space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#0e0f89] text-white font-black text-sm flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-[#004aad] text-white font-black text-sm flex items-center justify-center shrink-0">
                     {supplierName.slice(0, 2).toUpperCase()}
                   </div>
                   <div>
@@ -251,7 +251,7 @@ export default function B2BProductDetailPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("supplier")}
-                  className="font-bold text-[#0e0f89] hover:underline flex items-center gap-0.5 cursor-pointer"
+                  className="font-bold text-[#004aad] hover:underline flex items-center gap-0.5 cursor-pointer"
                 >
                   <span>Generate report</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -311,7 +311,7 @@ export default function B2BProductDetailPage() {
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-black text-slate-800">Size</span>
-                <span className="text-[#0e0f89] font-bold underline cursor-pointer">
+                <span className="text-[#004aad] font-bold underline cursor-pointer">
                   Edit selections
                 </span>
               </div>
@@ -323,7 +323,7 @@ export default function B2BProductDetailPage() {
                     onClick={() => setSelectedSize(sz)}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition ${
                       selectedSize === sz
-                        ? "border-[#0e0f89] bg-blue-50 text-[#0e0f89]"
+                        ? "border-[#004aad] bg-blue-50 text-[#004aad]"
                         : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"
                     }`}
                   >
@@ -351,7 +351,7 @@ export default function B2BProductDetailPage() {
                     style={{ backgroundColor: c.hex }}
                     className={`w-8 h-8 rounded-lg border-2 cursor-pointer transition ${
                       selectedColor === c.name
-                        ? "border-[#0e0f89] ring-2 ring-blue-200 scale-105"
+                        ? "border-[#004aad] ring-2 ring-blue-200 scale-105"
                         : "border-slate-200"
                     }`}
                   />
@@ -510,7 +510,7 @@ export default function B2BProductDetailPage() {
                   setModalMode("inquiry");
                   setInquirySent(false);
                 }}
-                style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                 className="w-full py-3 rounded-full font-black text-xs shadow-md hover:opacity-95 transition cursor-pointer flex items-center justify-center gap-2"
               >
                 <Send className="w-3.5 h-3.5" />
@@ -559,7 +559,7 @@ export default function B2BProductDetailPage() {
                       className="max-h-full max-w-full object-contain group-hover:scale-105 transition"
                     />
                   </div>
-                  <h3 className="text-xs font-bold text-slate-800 line-clamp-2 mt-2.5 group-hover:text-[#0e0f89]">
+                  <h3 className="text-xs font-bold text-slate-800 line-clamp-2 mt-2.5 group-hover:text-[#004aad]">
                     {item.title}
                   </h3>
                 </div>
@@ -597,7 +597,7 @@ export default function B2BProductDetailPage() {
                 }
                 className={`py-4 text-xs sm:text-sm font-black border-b-2 transition cursor-pointer whitespace-nowrap ${
                   activeTab === t.id
-                    ? "border-[#0e0f89] text-[#0e0f89]"
+                    ? "border-[#004aad] text-[#004aad]"
                     : "border-transparent text-slate-500 hover:text-slate-800"
                 }`}
               >
@@ -772,7 +772,7 @@ export default function B2BProductDetailPage() {
                     >
                       <div className="flex items-center justify-between text-xs">
                         <div className="flex items-center gap-2">
-                          <span className="w-7 h-7 rounded-full bg-[#0e0f89] text-white font-black flex items-center justify-center text-[11px]">
+                          <span className="w-7 h-7 rounded-full bg-[#004aad] text-white font-black flex items-center justify-center text-[11px]">
                             {rev.buyer[0]}
                           </span>
                           <span className="font-bold text-slate-900">
@@ -812,7 +812,7 @@ export default function B2BProductDetailPage() {
                 <div className="bg-blue-50/50 border border-blue-100 rounded-2xl p-5 space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <Building2 className="w-8 h-8 text-[#0e0f89]" />
+                      <Building2 className="w-8 h-8 text-[#004aad]" />
                       <div>
                         <h3 className="text-sm font-black text-slate-900">
                           {supplierName}
@@ -933,7 +933,7 @@ export default function B2BProductDetailPage() {
 
             {typeof window !== "undefined" && localStorage.getItem("1placee_logged_in") === "false" ? (
               <div className="py-6 text-center space-y-4">
-                <ShieldCheck className="w-12 h-12 text-[#0e0f89] mx-auto" />
+                <ShieldCheck className="w-12 h-12 text-[#004aad] mx-auto" />
                 <h3 className="text-lg font-black text-slate-900">
                   Sign In Required
                 </h3>
@@ -947,7 +947,7 @@ export default function B2BProductDetailPage() {
                     window.dispatchEvent(new Event("1placee-auth-change"));
                     setModalMode(modalMode);
                   }}
-                  style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                  style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                   className="w-full py-2.5 rounded-full text-xs font-black cursor-pointer"
                 >
                   Sign in as Vinothkumar
@@ -968,7 +968,7 @@ export default function B2BProductDetailPage() {
                 <button
                   type="button"
                   onClick={() => setModalMode(null)}
-                  style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                  style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                   className="px-6 py-2.5 rounded-full text-xs font-black cursor-pointer"
                 >
                   Done
@@ -1016,7 +1016,7 @@ export default function B2BProductDetailPage() {
                 </div>
                 <button
                   type="submit"
-                  style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                  style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                   className="w-full py-2.5 rounded-full text-xs font-black cursor-pointer"
                 >
                   {modalMode === "inquiry" ? "Send Inquiry Now" : "Start Chat"}

@@ -153,7 +153,7 @@ export default function MessagesPage() {
           <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div
-                style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                 className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
               >
                 <MessageSquare className="w-5 h-5" />
@@ -183,7 +183,7 @@ export default function MessagesPage() {
                   onClick={() => setFilterTab(tab.id)}
                   style={
                     filterTab === tab.id
-                      ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                      ? { backgroundColor: "#004aad", color: "#ffffff" }
                       : { backgroundColor: "transparent", color: "#475569" }
                   }
                   className="px-3.5 py-1.5 rounded-lg cursor-pointer transition"
@@ -216,7 +216,7 @@ export default function MessagesPage() {
                     placeholder="Search supplier or product..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-[#0e0f89]"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-[#004aad]"
                   />
                 </div>
               </div>
@@ -237,20 +237,20 @@ export default function MessagesPage() {
                         onClick={() => handleSelectThread(t.id)}
                         style={{
                           backgroundColor: isActive ? "#eff6ff" : t.unread ? "#ffffff" : "transparent",
-                          borderLeft: isActive ? "4px solid #0e0f89" : "4px solid transparent",
+                          borderLeft: isActive ? "4px solid #004aad" : "4px solid transparent",
                         }}
                         className="w-full text-left p-4 hover:bg-blue-50/40 transition cursor-pointer space-y-1"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="flex items-center gap-1.5 text-xs font-black text-slate-900 truncate">
                             {t.unread && (
-                              <Circle className="w-2.5 h-2.5 fill-[#0e0f89] text-[#0e0f89] shrink-0" />
+                              <Circle className="w-2.5 h-2.5 fill-[#004aad] text-[#004aad] shrink-0" />
                             )}
                             {t.supplierName}
                           </span>
                           <span className="text-[10px] text-slate-400 shrink-0">{t.time}</span>
                         </div>
-                        <span className="text-[11px] font-semibold text-[#0e0f89] block truncate">
+                        <span className="text-[11px] font-semibold text-[#004aad] block truncate">
                           {t.productRef}
                         </span>
                         <p
@@ -309,7 +309,7 @@ export default function MessagesPage() {
                         <div
                           style={
                             m.sender === "buyer"
-                              ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                              ? { backgroundColor: "#004aad", color: "#ffffff" }
                               : { backgroundColor: "#ffffff", color: "#1e293b" }
                           }
                           className="px-4 py-2.5 rounded-2xl text-xs leading-relaxed shadow-2xs border border-slate-200/70"
@@ -319,7 +319,7 @@ export default function MessagesPage() {
                         <span className="text-[10px] text-slate-400 mt-1 flex items-center gap-1">
                           <Clock className="w-2.5 h-2.5" />
                           {m.time}
-                          {m.sender === "buyer" && <CheckCheck className="w-3 h-3 text-[#0e0f89]" />}
+                          {m.sender === "buyer" && <CheckCheck className="w-3 h-3 text-[#004aad]" />}
                         </span>
                       </div>
                     ))}
@@ -335,11 +335,11 @@ export default function MessagesPage() {
                       placeholder="Write your reply to supplier..."
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
-                      className="flex-1 px-4 py-2.5 text-xs rounded-full border border-slate-300 focus:outline-none focus:border-[#0e0f89]"
+                      className="flex-1 px-4 py-2.5 text-xs rounded-full border border-slate-300 focus:outline-none focus:border-[#004aad]"
                     />
                     <button
                       type="submit"
-                      style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                      style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                       className="px-5 py-2.5 rounded-full text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-sm"
                     >
                       <Send className="w-3.5 h-3.5" />

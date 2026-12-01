@@ -229,7 +229,7 @@ const APPAREL_CATEGORY_GROUPS: CategoryGroup[] = [
 
 function getCategoryItemVisual(groupId: string, idx: number) {
   const palettes = [
-    { bg: "#eff6ff", color: "#0e0f89" },
+    { bg: "#eff6ff", color: "#004aad" },
     { bg: "#fef3c7", color: "#b45309" },
     { bg: "#ecfdf5", color: "#047857" },
     { bg: "#fdf2f8", color: "#be185d" },
@@ -417,7 +417,7 @@ export default function B2BCategoryExplorerPage() {
       <main className="flex-1 max-w-[1440px] mx-auto w-full px-4 sm:px-6 py-6">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-slate-500 font-medium mb-4">
-          <Link href="/b2b" className="hover:text-[#0e0f89] transition">
+          <Link href="/b2b" className="hover:text-[#004aad] transition">
             1PLACEE B2B Hub
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -467,9 +467,9 @@ export default function B2BCategoryExplorerPage() {
                     type="button"
                     onClick={() => setActiveGroupId(group.id)}
                     style={{
-                      borderLeft: isActive ? "4px solid #0e0f89" : "4px solid transparent",
+                      borderLeft: isActive ? "4px solid #004aad" : "4px solid transparent",
                       backgroundColor: isActive ? "#ffffff" : "transparent",
-                      color: isActive ? "#0e0f89" : "#334155",
+                      color: isActive ? "#004aad" : "#334155",
                     }}
                     className={`w-full text-left px-5 py-3.5 text-xs sm:text-[13px] transition cursor-pointer ${
                       isActive ? "font-black" : "font-semibold hover:bg-white/70"
@@ -511,14 +511,14 @@ export default function B2BCategoryExplorerPage() {
                           height: "104px",
                           backgroundColor: bg,
                         }}
-                        className="rounded-full border border-slate-200 flex items-center justify-center p-3 overflow-hidden group-hover:border-[#0e0f89] group-hover:shadow-md transition-all duration-200"
+                        className="rounded-full border border-slate-200 flex items-center justify-center p-3 overflow-hidden group-hover:border-[#004aad] group-hover:shadow-md transition-all duration-200"
                       >
                         <Icon
                           className="w-10 h-10 group-hover:scale-110 transition-transform duration-200"
                           style={{ color }}
                         />
                       </div>
-                      <span className="mt-2.5 text-xs sm:text-[13px] font-bold text-slate-700 group-hover:text-[#0e0f89] leading-snug">
+                      <span className="mt-2.5 text-xs sm:text-[13px] font-bold text-slate-700 group-hover:text-[#004aad] leading-snug">
                         {item.name}
                       </span>
                     </Link>

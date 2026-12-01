@@ -140,19 +140,19 @@ export const BusinessNavbar: React.FC = () => {
       {/* TIER 1: Main Top Navbar (64px height) */}
       {/* ========================================================================= */}
       <div
-        className="pl-3 sm:pl-6 pr-1 sm:pr-2 py-2 flex items-center justify-between h-[64px] sm:h-[64px] border-b relative z-30"
+        className="pl-3 sm:pl-3 pr-1 sm:pr-2 py-2 flex items-center justify-between h-[64px] sm:h-[64px] border-b relative z-30"
         style={{
           height: "64px",
-          backgroundColor: "#0f2361",
+          backgroundColor: "#004aad",
           borderColor: "#0a0b6e",
-          color: "#0e0f89"
+          color: "#004aad"
         }}
       >
         {/* Left Group: 1PLACEE Logo + Location Pill with Name */}
         <div className="flex items-center gap-3.5 sm:gap-4 shrink-0 z-30">
           <Link
             href="/"
-            className="flex items-center hover:opacity-90 transition select-none py-0.5 h-[50px] overflow-hidden"
+            className="flex items-center  transition select-none py-0.5 h-[50px] overflow-hidden"
           >
             <img
               src="/logo.png?v=2"
@@ -191,13 +191,13 @@ export const BusinessNavbar: React.FC = () => {
                         setIsLocationOpen(false);
                       }}
                       className={`w-full text-left px-4 py-2 hover:bg-blue-50 font-bold transition flex items-center justify-between ${selectedLocation === loc
-                        ? "bg-blue-50/70 text-[#0e0f89]"
-                        : "text-slate-700 hover:text-[#0e0f89]"
+                        ? "bg-blue-50/70 text-[#004aad]"
+                        : "text-slate-700 hover:text-[#004aad]"
                         }`}
                     >
                       <span>{loc}</span>
                       {selectedLocation === loc && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#0e0f89]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#004aad]" />
                       )}
                     </button>
                   )
@@ -532,7 +532,7 @@ export const BusinessNavbar: React.FC = () => {
           </div>
 
           {/* Vertical Divider Line */}
-          <div style={{ backgroundColor: "#364799ff" }} className="h-7 w-[1.5px] bg-[#b8dcfa] ml-0.5 mr-1" />
+          <div className="h-7 w-[1.5px] bg-white/30 ml-0.5 mr-1" />
 
           {/* 7. Bittool / Preferences Icon Button */}
           <button
@@ -561,7 +561,7 @@ export const BusinessNavbar: React.FC = () => {
           height: "48px",
           backgroundColor: "#f0f0fbff"
         }}
-        className="bg-white pl-3 sm:pl-6 pr-3 sm:pr-4 py-1 flex items-center justify-between gap-3 text-[13px] h-[48px] border-b border-gray-200/80 shadow-2xs relative z-10 select-none"
+        className="bg-white pl-3 sm:pl-3 pr-3 sm:pr-3 py-1 flex items-center justify-between gap-3 text-[13px] h-[48px] border-b border-gray-200/80 shadow-2xs relative z-10 select-none"
       >
         {/* Left Side: Categories Button & Expandable Search Bar */}
         {!isHomeActive ? (
@@ -621,22 +621,22 @@ export const BusinessNavbar: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setIsSearchTypeOpen(!isSearchTypeOpen)}
-                        className="flex items-center gap-1.5 pl-3 pr-2.5 py-1 text-slate-800 hover:text-[#0e0f89] text-[13px] font-bold transition select-none cursor-pointer h-full"
+                        className="flex items-center gap-1.5 pl-3 pr-2.5 py-1 text-slate-800 hover:text-[#004aad] text-[13px] font-bold transition select-none cursor-pointer h-full"
                       >
                         <span className="truncate max-w-[75px]">{searchType}</span>
-                        <ChevronDown className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${isSearchTypeOpen ? "rotate-180 text-[#0e0f89]" : ""}`} />
+                        <ChevronDown className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${isSearchTypeOpen ? "rotate-180 text-[#004aad]" : ""}`} />
                       </button>
 
                       {/* Dropdown Menu */}
                       {isSearchTypeOpen && (
-                        <div className="absolute top-[48px] left-0 w-[170px] border border-[#0e0f89] bg-white rounded-2xl shadow-2xl border-slate-200/90 py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                        <div className="absolute top-[48px] left-0 w-[170px] border border-[#004aad] bg-white rounded-2xl shadow-2xl border-slate-200/90 py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
 
                           <button
                             type="button"
                             onClick={() => { setSearchType("Products"); setIsSearchTypeOpen(false); }}
                             className={`w-full flex items-center gap-2 px-3.5 py-2 text-xs font-bold text-left transition ${searchType === "Products"
-                              ? "bg-blue-50/70 text-[#0e0f89]"
-                              : "text-slate-700 hover:bg-slate-50 hover:text-[#0e0f89]"
+                              ? "bg-blue-50/70 text-[#004aad]"
+                              : "text-slate-700 hover:bg-slate-50 hover:text-[#004aad]"
                               }`}
                           >
                             <span>Products</span>
@@ -646,8 +646,8 @@ export const BusinessNavbar: React.FC = () => {
                             type="button"
                             onClick={() => { setSearchType("Suppliers"); setIsSearchTypeOpen(false); }}
                             className={`w-full flex items-center gap-2 px-3.5 py-2 text-xs font-bold text-left transition ${searchType === "Suppliers"
-                              ? "bg-blue-50/70 text-[#0e0f89]"
-                              : "text-slate-700 hover:bg-slate-50 hover:text-[#0e0f89]"
+                              ? "bg-blue-50/70 text-[#004aad]"
+                              : "text-slate-700 hover:bg-slate-50 hover:text-[#004aad]"
                               }`}
                           >
                             <span>Suppliers</span>
@@ -657,8 +657,8 @@ export const BusinessNavbar: React.FC = () => {
                             type="button"
                             onClick={() => { setSearchType("Audited Factory"); setIsSearchTypeOpen(false); }}
                             className={`w-full flex items-center gap-2 px-3.5 py-2 text-xs font-bold text-left transition ${searchType === "Audited Factory"
-                              ? "bg-blue-50/70 text-[#0e0f89]"
-                              : "text-slate-700 hover:bg-slate-50 hover:text-[#0e0f89]"
+                              ? "bg-blue-50/70 text-[#004aad]"
+                              : "text-slate-700 hover:bg-slate-50 hover:text-[#004aad]"
                               }`}
                           >
                             <span>Audited Factory</span>

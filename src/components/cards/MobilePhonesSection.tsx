@@ -33,7 +33,7 @@ export const MobilePhonesSection: React.FC = () => {
 
       {/* Main Container with 2 parts: Left Feature Poster + Right Slide Carousel with Navigation */}
       <div className="w-full flex flex-col lg:flex-row gap-3 sm:gap-4 items-stretch">
-        
+
         {/* 1. Left Feature Banner: Flagship Mobile Phones Showcase (iPhone Burgundy & Galaxy S24) */}
         <Link
           href="/products/apple-iphone-18-pro"
@@ -47,8 +47,8 @@ export const MobilePhonesSection: React.FC = () => {
         </Link>
 
         {/* 2. Right Products Carousel with Soft Lilac Background & Left/Right Arrows */}
-        <div className="flex-1 rounded-2xl bg-[#eeecfb] p-2.5 sm:p-3 relative flex items-center min-w-0 border border-[#e2e0f8]">
-          
+        <div className="flex-1 rounded-2xl bg-gray-100 p-2.5 sm:p-3 relative flex items-center min-w-0 border border-[#e2e0f8]">
+
           {/* Left Arrow Button */}
           <button
             onClick={() => scroll("left")}

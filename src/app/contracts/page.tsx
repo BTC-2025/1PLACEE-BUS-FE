@@ -73,7 +73,7 @@ export default function ContactsContractsPage() {
       <main className="flex-1 max-w-[1400px] mx-auto w-full px-4 py-8">
         {/* Header */}
         <div
-          style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+          style={{ backgroundColor: "#004aad", color: "#ffffff" }}
           className="rounded-2xl p-6 sm:p-8 mb-8 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4"
         >
           <div>

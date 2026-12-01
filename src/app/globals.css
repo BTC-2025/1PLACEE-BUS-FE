@@ -1,3 +1,17 @@
+@import "tailwindcss";
+
+.no-scrollbar::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar,
+html,
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
@@ -14,7 +28,7 @@ body {
 /* Subnav Blue Pill Search Bar matching Image 2 */
 .subnav-blue-search-container {
   height: 32px !important;
-  border: 1.5px solid #0e0f89 !important;
+  border: 1.5px solid #004aad !important;
   background-color: #ffffff !important;
   border-radius: 9999px !important;
   box-shadow: none !important;
@@ -25,14 +39,14 @@ body {
 
 
 .subnav-blue-search-container:focus-within {
-  border-color: #0e0f89 !important;
+  border-color: #004aad !important;
   box-shadow: none !important;
 }
 
 .subnav-blue-search-btn {
   height: 100% !important;
   min-height: 100% !important;
-  background-color: #0e0f89 !important;
+  background-color: #004aad !important;
   color: #ffffff !important;
   padding-left: 1.125rem !important;
   padding-right: 1.125rem !important;
@@ -79,7 +93,7 @@ body {
 
 }
 
-/* Subnav Buttons: White bg + gray-600 icon/text, Hover/Active -> #0e0f89 Glassmorphism */
+/* Subnav Buttons: White bg + gray-600 icon/text, Hover/Active -> #004aad Glassmorphism */
 .subnav-glass-btn {
   background-color: #ffffff !important;
   color: #4b5563 !important;
@@ -95,10 +109,10 @@ body {
 .subnav-glass-btn:hover,
 .subnav-glass-btn:active,
 .subnav-glass-btn.is-active {
-  background-color: rgba(14, 14, 137, 0.8) !important;
+  background-color: #004aad !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
-  border-color: rgba(14, 15, 137, 0.4) !important;
+  border-color: rgba(206, 206, 213, 0.4) !important;
   color: #ffffff !important;
 }
 

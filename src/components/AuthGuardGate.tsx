@@ -40,14 +40,14 @@ export const AuthGuardGate: React.FC<AuthGuardGateProps> = ({
     <div className="flex-1 flex items-center justify-center px-4 py-16 bg-[#f8fafc]">
       <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-8 max-w-md w-full text-center space-y-5">
         <div
-          style={{ backgroundColor: "#eff6ff", color: "#0e0f89" }}
+          style={{ backgroundColor: "#eff6ff", color: "#004aad" }}
           className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto border border-blue-200"
         >
           <Lock className="w-8 h-8" />
         </div>
 
         <div className="space-y-1.5">
-          <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-[#0e0f89] bg-blue-50 px-3 py-0.5 rounded-full">
+          <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-[#004aad] bg-blue-50 px-3 py-0.5 rounded-full">
             <ShieldCheck className="w-3.5 h-3.5" />
             Sign In Required
           </span>
@@ -59,7 +59,7 @@ export const AuthGuardGate: React.FC<AuthGuardGateProps> = ({
           <button
             type="button"
             onClick={handleSignIn}
-            style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+            style={{ backgroundColor: "#004aad", color: "#ffffff" }}
             className="w-full py-3 rounded-full text-xs font-black flex items-center justify-center gap-2 shadow-md hover:opacity-95 cursor-pointer transition"
           >
             <User className="w-4 h-4" />

@@ -73,7 +73,7 @@ export default function RFQPage() {
       >
       {/* Top Hero Banner (Alibaba RFQ Style - Image 4) */}
       <section
-        style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+        style={{ backgroundColor: "#004aad", color: "#ffffff" }}
         className="border-b border-[#0a0b6e] shadow-md"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -127,7 +127,7 @@ export default function RFQPage() {
               }}
               style={
                 rfqMode === "direct"
-                  ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                  ? { backgroundColor: "#004aad", color: "#ffffff" }
                   : { backgroundColor: "transparent", color: "#64748b" }
               }
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black cursor-pointer transition"
@@ -143,7 +143,7 @@ export default function RFQPage() {
               }}
               style={
                 rfqMode === "product"
-                  ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                  ? { backgroundColor: "#004aad", color: "#ffffff" }
                   : { backgroundColor: "transparent", color: "#64748b" }
               }
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black cursor-pointer transition"
@@ -166,7 +166,7 @@ export default function RFQPage() {
             <button
               type="button"
               onClick={() => setSubmitted(false)}
-              style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+              style={{ backgroundColor: "#004aad", color: "#ffffff" }}
               className="px-6 py-2.5 rounded-full text-xs font-black cursor-pointer"
             >
               Submit Another RFQ
@@ -275,7 +275,7 @@ export default function RFQPage() {
                       onClick={() =>
                         setDetails((prev) => `${prev}\n• Quality Standard: ISO 9001:2015 Certified`)
                       }
-                      className="px-3 py-1 rounded-full border border-blue-200 bg-blue-50 text-[#0e0f89] font-bold flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1 rounded-full border border-blue-200 bg-blue-50 text-[#004aad] font-bold flex items-center gap-1 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Write with AI</span>
@@ -296,7 +296,7 @@ export default function RFQPage() {
                         setUploadedFileName(e.target.files?.[0]?.name || null)
                       }
                     />
-                    <Upload className="w-4 h-4 text-[#0e0f89]" />
+                    <Upload className="w-4 h-4 text-[#004aad]" />
                     <span>
                       {uploadedFileName
                         ? `Attached: ${uploadedFileName}`
@@ -361,7 +361,7 @@ export default function RFQPage() {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                    style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                     className="px-8 py-3 rounded-full text-xs sm:text-sm font-black shadow-md hover:opacity-95 cursor-pointer"
                   >
                     Post request
@@ -424,7 +424,7 @@ export default function RFQPage() {
                 onClick={() => setProductStep("add")}
                 className={`pb-3 text-xs sm:text-sm font-black border-b-2 cursor-pointer ${
                   productStep === "add"
-                    ? "border-[#0e0f89] text-[#0e0f89]"
+                    ? "border-[#004aad] text-[#004aad]"
                     : "border-transparent text-slate-500"
                 }`}
               >
@@ -435,7 +435,7 @@ export default function RFQPage() {
                 onClick={() => setProductStep("details")}
                 className={`pb-3 text-xs sm:text-sm font-black border-b-2 cursor-pointer ${
                   productStep === "details"
-                    ? "border-[#0e0f89] text-[#0e0f89]"
+                    ? "border-[#004aad] text-[#004aad]"
                     : "border-transparent text-slate-500"
                 }`}
               >
@@ -458,7 +458,7 @@ export default function RFQPage() {
                           onClick={() => setAddMethod(m)}
                           className={`px-3 py-1 rounded-full text-xs font-bold border cursor-pointer ${
                             addMethod === m
-                              ? "border-[#0e0f89] bg-blue-50 text-[#0e0f89]"
+                              ? "border-[#004aad] bg-blue-50 text-[#004aad]"
                               : "border-slate-300 text-slate-600"
                           }`}
                         >
@@ -565,7 +565,7 @@ export default function RFQPage() {
                 <button
                   type="button"
                   onClick={() => setProductStep("details")}
-                  style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                  style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                   className="px-6 py-2.5 rounded-full text-xs font-black cursor-pointer"
                 >
                   Enter quote details →
@@ -610,7 +610,7 @@ export default function RFQPage() {
                           type="radio"
                           checked={shareBusinessName}
                           onChange={() => setShareBusinessName(true)}
-                          className="accent-[#0e0f89]"
+                          className="accent-[#004aad]"
                         />
                         Yes (Recommended)
                       </label>
@@ -619,7 +619,7 @@ export default function RFQPage() {
                           type="radio"
                           checked={!shareBusinessName}
                           onChange={() => setShareBusinessName(false)}
-                          className="accent-[#0e0f89]"
+                          className="accent-[#004aad]"
                         />
                         No
                       </label>
@@ -637,7 +637,7 @@ export default function RFQPage() {
                   </button>
                   <button
                     type="submit"
-                    style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                    style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                     className="px-7 py-2.5 rounded-full font-black cursor-pointer shadow-md"
                   >
                     Request quote

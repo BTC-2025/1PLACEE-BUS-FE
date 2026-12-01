@@ -199,7 +199,7 @@ export default function SellListingPortalPage() {
       >
       {/* Top Banner: Merchant Identification & Global Mode Switcher */}
       <section
-        style={{ backgroundColor: "#0e0f89" }}
+        style={{ backgroundColor: "#004aad" }}
         className="text-white border-b border-[#0a0b6e] shadow-md relative z-10"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">
@@ -207,10 +207,10 @@ export default function SellListingPortalPage() {
             {/* Left: Merchant Profile & Verification */}
             <div className="flex items-start sm:items-center gap-4">
               <div
-                style={{ backgroundColor: "#ffffff", color: "#0e0f89" }}
+                style={{ backgroundColor: "#ffffff", color: "#004aad" }}
                 className="w-14 h-14 rounded-2xl flex items-center justify-center font-black shadow-lg shrink-0 border-2 border-amber-400"
               >
-                <Store className="w-8 h-8 text-[#0e0f89]" style={{ color: "#0e0f89" }} />
+                <Store className="w-8 h-8 text-[#004aad]" style={{ color: "#004aad" }} />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -263,7 +263,7 @@ export default function SellListingPortalPage() {
                 }}
                 style={
                   activeChannel === "B2B"
-                    ? { backgroundColor: "#ffffff", color: "#0e0f89" }
+                    ? { backgroundColor: "#ffffff", color: "#004aad" }
                     : { backgroundColor: "transparent", color: "#ffffff" }
                 }
                 className={`flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl font-black text-sm transition-all duration-200 cursor-pointer shadow-sm ${activeChannel === "B2B"
@@ -289,7 +289,7 @@ export default function SellListingPortalPage() {
                 }}
                 style={
                   activeChannel === "B2C"
-                    ? { backgroundColor: "#ffffff", color: "#0e0f89" }
+                    ? { backgroundColor: "#ffffff", color: "#004aad" }
                     : { backgroundColor: "transparent", color: "#ffffff" }
                 }
                 className={`flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl font-black text-sm transition-all duration-200 cursor-pointer shadow-sm ${activeChannel === "B2C"
@@ -327,7 +327,7 @@ export default function SellListingPortalPage() {
               </h2>
               <p className="text-slate-600 text-sm mt-2 leading-relaxed">
                 Your listing <strong>"{productTitle}"</strong> has been compiled with all verified attributes and published under{" "}
-                <span className="font-bold text-[#0e0f89]">
+                <span className="font-bold text-[#004aad]">
                   {activeChannel === "B2B" ? "1PLACEE B2B Wholesale Format" : "1PLACEE B2C Dual-Marketplace Format"}
                 </span>.
               </p>
@@ -384,7 +384,7 @@ export default function SellListingPortalPage() {
               </button>
               <Link
                 href={activeChannel === "B2B" ? "/b2b" : "/products"}
-                className="px-7 py-3 rounded-xl bg-[#0e0f89] hover:bg-[#0a0b6e] border border-slate-300 text-grey-700 font-black text-xs transition shadow-md cursor-pointer flex items-center gap-2"
+                className="px-7 py-3 rounded-xl bg-[#004aad] hover:bg-[#0a0b6e] border border-slate-300 text-grey-700 font-black text-xs transition shadow-md cursor-pointer flex items-center gap-2"
               >
                 <span>View on Live Store</span>
                 <ArrowRight className="w-4 h-4" />
@@ -412,9 +412,9 @@ export default function SellListingPortalPage() {
                       onClick={() => setCurrentStep(s.step)}
                       style={
                         currentStep === s.step
-                          ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                          ? { backgroundColor: "#004aad", color: "#ffffff" }
                           : currentStep > s.step
-                            ? { backgroundColor: "#eff6ff", color: "#0e0f89" }
+                            ? { backgroundColor: "#eff6ff", color: "#004aad" }
                             : { backgroundColor: "#f8fafc", color: "#475569" }
                       }
                       className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-left shrink-0 transition cursor-pointer border border-slate-200/80"
@@ -422,9 +422,9 @@ export default function SellListingPortalPage() {
                       <span
                         style={
                           currentStep === s.step
-                            ? { backgroundColor: "#ffffff", color: "#0e0f89" }
+                            ? { backgroundColor: "#ffffff", color: "#004aad" }
                             : currentStep > s.step
-                              ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                              ? { backgroundColor: "#004aad", color: "#ffffff" }
                               : { backgroundColor: "#cbd5e1", color: "#1e293b" }
                         }
                         className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0"
@@ -457,9 +457,9 @@ export default function SellListingPortalPage() {
                       onClick={() => setCurrentStep(s.step)}
                       style={
                         currentStep === s.step
-                          ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                          ? { backgroundColor: "#004aad", color: "#ffffff" }
                           : currentStep > s.step
-                            ? { backgroundColor: "#eff6ff", color: "#0e0f89" }
+                            ? { backgroundColor: "#eff6ff", color: "#004aad" }
                             : { backgroundColor: "#f8fafc", color: "#475569" }
                       }
                       className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-left shrink-0 transition cursor-pointer border border-slate-200/80"
@@ -467,9 +467,9 @@ export default function SellListingPortalPage() {
                       <span
                         style={
                           currentStep === s.step
-                            ? { backgroundColor: "#ffffff", color: "#0e0f89" }
+                            ? { backgroundColor: "#ffffff", color: "#004aad" }
                             : currentStep > s.step
-                              ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                              ? { backgroundColor: "#004aad", color: "#ffffff" }
                               : { backgroundColor: "#cbd5e1", color: "#1e293b" }
                         }
                         className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0"
@@ -504,14 +504,14 @@ export default function SellListingPortalPage() {
                       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                         <div>
                           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                            <Package className="w-5 h-5 text-[#0e0f89]" />
+                            <Package className="w-5 h-5 text-[#004aad]" />
                             <span>1. 1PLACEE B2B Product Information & Classification</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
                             High-quality product titles and multi-keyword tagging ensure maximum reach across global enterprise buyers.
                           </p>
                         </div>
-                        <span className="text-xs font-black text-[#0e0f89] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                        <span className="text-xs font-black text-[#004aad] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                           Step 1 of 5
                         </span>
                       </div>
@@ -532,7 +532,7 @@ export default function SellListingPortalPage() {
                           value={productTitle}
                           onChange={(e) => setProductTitle(e.target.value)}
                           placeholder="e.g. Wholesale High Quality Ergonomic Height Adjustable Motorized Office Desk"
-                          className="w-full px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none"
+                          className="w-full px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none"
                         />
                         <span className="text-[11px] text-blue-600 font-medium mt-1 flex items-center gap-1">
                           <Sparkles className="w-3.5 h-3.5" />
@@ -549,7 +549,7 @@ export default function SellListingPortalPage() {
                           <select
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
-                            className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none font-medium bg-white"
+                            className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none font-medium bg-white"
                           >
                             <option value="Commercial Furniture > Office Desks">
                               Commercial Furniture &gt; Office Desks &gt; Height Adjustable Desks
@@ -577,7 +577,7 @@ export default function SellListingPortalPage() {
                             type="text"
                             value={b2bGroup}
                             onChange={(e) => setB2bGroup(e.target.value)}
-                            className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none"
+                            className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none"
                           />
                         </div>
                       </div>
@@ -592,7 +592,7 @@ export default function SellListingPortalPage() {
                           value={productKeywords}
                           onChange={(e) => setProductKeywords(e.target.value)}
                           placeholder="e.g. standing desk, motorized desk, bulk office table, ergonomic workstation"
-                          className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none font-medium"
+                          className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none font-medium"
                         />
                         <div className="flex flex-wrap gap-2 mt-2">
                           <span className="text-[11px] text-slate-500 font-bold">Suggested Keywords:</span>
@@ -602,7 +602,7 @@ export default function SellListingPortalPage() {
                                 key={kw}
                                 type="button"
                                 onClick={() => setProductKeywords((prev) => `${prev}, ${kw}`)}
-                                className="text-[10px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0e0f89] px-2 py-0.5 rounded-full border border-slate-200 transition"
+                                className="text-[10px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#004aad] px-2 py-0.5 rounded-full border border-slate-200 transition"
                               >
                                 + {kw}
                               </button>
@@ -618,7 +618,7 @@ export default function SellListingPortalPage() {
                         </label>
                         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 pt-2">
                           {/* Image 1 (Main) */}
-                          <label className="border-2 border-dashed border-[#0e0f89] bg-blue-50/30 hover:bg-blue-50/60 rounded-2xl p-2 flex flex-col items-center justify-center text-center h-32 relative cursor-pointer overflow-hidden transition">
+                          <label className="border-2 border-dashed border-[#004aad] bg-blue-50/30 hover:bg-blue-50/60 rounded-2xl p-2 flex flex-col items-center justify-center text-center h-32 relative cursor-pointer overflow-hidden transition">
                             <input
                               type="file"
                               accept="image/*"
@@ -626,7 +626,7 @@ export default function SellListingPortalPage() {
                               onChange={(e) => handleImageUpload("angle1", e)}
                             />
                             <span
-                              style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                              style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                               className="absolute top-1.5 left-2 text-[9px] font-black px-1.5 py-0.5 rounded z-10"
                             >
                               MAIN
@@ -649,7 +649,7 @@ export default function SellListingPortalPage() {
                               </>
                             ) : (
                               <>
-                                <Upload className="w-6 h-6 text-[#0e0f89] mb-1" />
+                                <Upload className="w-6 h-6 text-[#004aad] mb-1" />
                                 <span className="text-[11px] font-bold text-slate-700">Angle 1</span>
                                 <span className="text-[9px] text-slate-400">White Background</span>
                               </>
@@ -665,7 +665,7 @@ export default function SellListingPortalPage() {
                           ].map((slot, idx) => (
                             <label
                               key={slot.key}
-                              className="border border-dashed border-slate-300 hover:border-[#0e0f89] bg-slate-50 hover:bg-slate-100 rounded-2xl p-2 flex flex-col items-center justify-center text-center h-32 cursor-pointer transition relative overflow-hidden"
+                              className="border border-dashed border-slate-300 hover:border-[#004aad] bg-slate-50 hover:bg-slate-100 rounded-2xl p-2 flex flex-col items-center justify-center text-center h-32 cursor-pointer transition relative overflow-hidden"
                             >
                               <input
                                 type="file"
@@ -746,14 +746,14 @@ export default function SellListingPortalPage() {
                       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                         <div>
                           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                            <SlidersHorizontal className="w-5 h-5 text-[#0e0f89]" />
+                            <SlidersHorizontal className="w-5 h-5 text-[#004aad]" />
                             <span>2. Technical Specifications &amp; Factory Compliance</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
                             1PLACEE B2B buyers inspect certified origins, technical dimensions, and quality control badges.
                           </p>
                         </div>
-                        <span className="text-xs font-black text-[#0e0f89] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                        <span className="text-xs font-black text-[#004aad] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                           Step 2 of 5
                         </span>
                       </div>
@@ -767,7 +767,7 @@ export default function SellListingPortalPage() {
                             type="text"
                             value={fabricMaterial}
                             onChange={(e) => setFabricMaterial(e.target.value)}
-                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none"
+                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none"
                           />
                         </div>
 
@@ -779,7 +779,7 @@ export default function SellListingPortalPage() {
                             type="text"
                             value={finishType}
                             onChange={(e) => setFinishType(e.target.value)}
-                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none"
+                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none"
                           />
                         </div>
 
@@ -791,7 +791,7 @@ export default function SellListingPortalPage() {
                             type="text"
                             value={modelNumber}
                             onChange={(e) => setModelNumber(e.target.value)}
-                            className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none"
+                            className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none"
                           />
                         </div>
 
@@ -803,7 +803,7 @@ export default function SellListingPortalPage() {
                             type="text"
                             value={placeOfOrigin}
                             onChange={(e) => setPlaceOfOrigin(e.target.value)}
-                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none"
+                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none"
                           />
                         </div>
 
@@ -814,7 +814,7 @@ export default function SellListingPortalPage() {
                           <select
                             value={needleDetection}
                             onChange={(e) => setNeedleDetection(e.target.value)}
-                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none bg-white"
+                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none bg-white"
                           >
                             <option value="Yes">Yes (ISO Certified Detection)</option>
                             <option value="No">No / Not Applicable</option>
@@ -831,7 +831,7 @@ export default function SellListingPortalPage() {
                                 type="radio"
                                 checked={sampleOrderSupported}
                                 onChange={() => setSampleOrderSupported(true)}
-                                className="accent-[#0e0f89]"
+                                className="accent-[#004aad]"
                               />
                               Available (Recommended)
                             </label>
@@ -840,7 +840,7 @@ export default function SellListingPortalPage() {
                                 type="radio"
                                 checked={!sampleOrderSupported}
                                 onChange={() => setSampleOrderSupported(false)}
-                                className="accent-[#0e0f89]"
+                                className="accent-[#004aad]"
                               />
                               Unavailable
                             </label>
@@ -867,7 +867,7 @@ export default function SellListingPortalPage() {
                           </div>
                           <button
                             type="button"
-                            className="text-xs font-bold text-[#0e0f89] hover:underline cursor-pointer"
+                            className="text-xs font-bold text-[#004aad] hover:underline cursor-pointer"
                           >
                             + Add Additional Certificate
                           </button>
@@ -882,30 +882,30 @@ export default function SellListingPortalPage() {
                       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                         <div>
                           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                            <DollarSign className="w-5 h-5 text-[#0e0f89]" />
+                            <DollarSign className="w-5 h-5 text-[#004aad]" />
                             <span>3. 1PLACEE Tiered MOQ Pricing Slabs &amp; Unit Options</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
                             Set progressive volume discounts. Verified B2B buyers automatically unlock discounted wholesale pricing based on order volume.
                           </p>
                         </div>
-                        <span className="text-xs font-black text-[#0e0f89] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                        <span className="text-xs font-black text-[#004aad] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                           Step 3 of 5
                         </span>
                       </div>
 
                       {/* Price Setting Method */}
                       <div className="flex items-center gap-6 text-xs font-bold text-slate-700">
-                        <label className="flex items-center gap-2 cursor-pointer text-[#0e0f89]">
-                          <input type="radio" defaultChecked name="pricingMethod" className="accent-[#0e0f89]" />
+                        <label className="flex items-center gap-2 cursor-pointer text-[#004aad]">
+                          <input type="radio" defaultChecked name="pricingMethod" className="accent-[#004aad]" />
                           Tiered Pricing by Quantity (Recommended)
                         </label>
                         <label className="flex items-center gap-2 cursor-pointer">
-                          <input type="radio" name="pricingMethod" className="accent-[#0e0f89]" />
+                          <input type="radio" name="pricingMethod" className="accent-[#004aad]" />
                           SKU-Based Variant Pricing
                         </label>
                         <label className="flex items-center gap-2 cursor-pointer">
-                          <input type="radio" name="pricingMethod" className="accent-[#0e0f89]" />
+                          <input type="radio" name="pricingMethod" className="accent-[#004aad]" />
                           Negotiable Range Pricing
                         </label>
                       </div>
@@ -980,7 +980,7 @@ export default function SellListingPortalPage() {
                             { minQty: "500+", maxQty: "Container", priceUnit: "1650" },
                           ]);
                         }}
-                        className="inline-flex items-center gap-1.5 text-xs font-black text-[#0e0f89] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-xs font-black text-[#004aad] hover:underline cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add New Quantity Slab</span>
@@ -1017,14 +1017,14 @@ export default function SellListingPortalPage() {
                       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                         <div>
                           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                            <Truck className="w-5 h-5 text-[#0e0f89]" />
+                            <Truck className="w-5 h-5 text-[#004aad]" />
                             <span>4. Production Lead Times &amp; Freight Dimensions</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
                             Accurate dispatch lead times ensure compliance with 1PLACEE On-Time Delivery Guarantee.
                           </p>
                         </div>
-                        <span className="text-xs font-black text-[#0e0f89] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                        <span className="text-xs font-black text-[#004aad] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                           Step 4 of 5
                         </span>
                       </div>
@@ -1119,14 +1119,14 @@ export default function SellListingPortalPage() {
                       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                         <div>
                           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                            <ShieldCheck className="w-5 h-5 text-[#0e0f89]" />
+                            <ShieldCheck className="w-5 h-5 text-[#004aad]" />
                             <span>5. Buyer Customization Services &amp; Trade Assurance</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
                             1PLACEE B2B buyers favor sellers providing custom company logos, packaging, and Trade Assurance escrow protection.
                           </p>
                         </div>
-                        <span className="text-xs font-black text-[#0e0f89] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                        <span className="text-xs font-black text-[#004aad] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                           Step 5 of 5
                         </span>
                       </div>
@@ -1146,7 +1146,7 @@ export default function SellListingPortalPage() {
                               onChange={(e) =>
                                 setCustomizationOptions({ ...customizationOptions, logo: e.target.checked })
                               }
-                              className="w-4 h-4 accent-[#0e0f89]"
+                              className="w-4 h-4 accent-[#004aad]"
                             />
                             <div>
                               <span className="text-xs font-black text-slate-900 block">
@@ -1180,7 +1180,7 @@ export default function SellListingPortalPage() {
                               onChange={(e) =>
                                 setCustomizationOptions({ ...customizationOptions, packaging: e.target.checked })
                               }
-                              className="w-4 h-4 accent-[#0e0f89]"
+                              className="w-4 h-4 accent-[#004aad]"
                             />
                             <div>
                               <span className="text-xs font-black text-slate-900 block">
@@ -1245,14 +1245,14 @@ export default function SellListingPortalPage() {
                       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                         <div>
                           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                            <Package className="w-5 h-5 text-[#0e0f89]" />
+                            <Package className="w-5 h-5 text-[#004aad]" />
                             <span>1. 1PLACEE B2C Product Identity &amp; External Barcode</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
                             Accurate brand naming and standard EAN/UPC barcode mapping ensure seamless single-unit retail sales.
                           </p>
                         </div>
-                        <span className="text-xs font-black text-[#0e0f89] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                        <span className="text-xs font-black text-[#004aad] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                           Step 1 of 5
                         </span>
                       </div>
@@ -1267,7 +1267,7 @@ export default function SellListingPortalPage() {
                           required
                           value={productTitle}
                           onChange={(e) => setProductTitle(e.target.value)}
-                          className="w-full px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none"
+                          className="w-full px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none"
                         />
                       </div>
 
@@ -1281,7 +1281,7 @@ export default function SellListingPortalPage() {
                             type="text"
                             value={brandName}
                             onChange={(e) => setBrandName(e.target.value)}
-                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none font-bold"
+                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none font-bold"
                           />
                         </div>
 
@@ -1292,7 +1292,7 @@ export default function SellListingPortalPage() {
                           <select
                             value={externalIdType}
                             onChange={(e) => setExternalIdType(e.target.value)}
-                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none bg-white font-medium"
+                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none bg-white font-medium"
                           >
                             <option value="EAN">EAN (13 Digits European Article Number)</option>
                             <option value="UPC">UPC (12 Digits Universal Product Code)</option>
@@ -1309,7 +1309,7 @@ export default function SellListingPortalPage() {
                             type="text"
                             value={externalProductId}
                             onChange={(e) => setExternalProductId(e.target.value)}
-                            className="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none"
+                            className="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none"
                           />
                         </div>
                       </div>
@@ -1336,7 +1336,7 @@ export default function SellListingPortalPage() {
                             type="text"
                             value={hsnCode}
                             onChange={(e) => setHsnCode(e.target.value)}
-                            className="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none"
+                            className="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none"
                           />
                         </div>
                       </div>
@@ -1355,7 +1355,7 @@ export default function SellListingPortalPage() {
                           type="checkbox"
                           checked={hasVariations}
                           onChange={(e) => setHasVariations(e.target.checked)}
-                          className="w-5 h-5 accent-[#0e0f89] cursor-pointer"
+                          className="w-5 h-5 accent-[#004aad] cursor-pointer"
                         />
                       </div>
                     </div>
@@ -1367,14 +1367,14 @@ export default function SellListingPortalPage() {
                       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                         <div>
                           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                            <FileText className="w-5 h-5 text-[#0e0f89]" />
+                            <FileText className="w-5 h-5 text-[#004aad]" />
                             <span>2. Bullet Points (Features) &amp; Product Description</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
                             1PLACEE standard 5-bullet point structure for high conversion rates.
                           </p>
                         </div>
-                        <span className="text-xs font-black text-[#0e0f89] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                        <span className="text-xs font-black text-[#004aad] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                           Step 2 of 5
                         </span>
                       </div>
@@ -1397,7 +1397,7 @@ export default function SellListingPortalPage() {
                                 updated[i] = e.target.value;
                                 setBulletPoints(updated);
                               }}
-                              className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none"
+                              className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none"
                             />
                             {bulletPoints.length > 2 && (
                               <button
@@ -1414,7 +1414,7 @@ export default function SellListingPortalPage() {
                         <button
                           type="button"
                           onClick={() => setBulletPoints([...bulletPoints, "New High-Quality Feature Highlight"])}
-                          className="inline-flex items-center gap-1.5 text-xs font-black text-[#0e0f89] hover:underline cursor-pointer pt-1"
+                          className="inline-flex items-center gap-1.5 text-xs font-black text-[#004aad] hover:underline cursor-pointer pt-1"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add Another Bullet Point</span>
@@ -1430,7 +1430,7 @@ export default function SellListingPortalPage() {
                           rows={4}
                           value={productDescription}
                           onChange={(e) => setProductDescription(e.target.value)}
-                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#0e0f89] focus:outline-none leading-relaxed"
+                          className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#004aad] focus:outline-none leading-relaxed"
                         />
                       </div>
 
@@ -1452,8 +1452,8 @@ export default function SellListingPortalPage() {
                               key={slot.key}
                               className={`border-dashed rounded-2xl p-2 flex flex-col items-center justify-center text-center h-32 cursor-pointer transition relative overflow-hidden ${
                                 slot.isMain
-                                  ? "border-2 border-[#0e0f89] bg-blue-50/30 hover:bg-blue-50/60"
-                                  : "border border-slate-300 hover:border-[#0e0f89] bg-slate-50 hover:bg-slate-100"
+                                  ? "border-2 border-[#004aad] bg-blue-50/30 hover:bg-blue-50/60"
+                                  : "border border-slate-300 hover:border-[#004aad] bg-slate-50 hover:bg-slate-100"
                               }`}
                             >
                               <input
@@ -1464,7 +1464,7 @@ export default function SellListingPortalPage() {
                               />
                               {slot.isMain && (
                                 <span
-                                  style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                                  style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                                   className="absolute top-1.5 left-2 text-[9px] font-black px-1.5 py-0.5 rounded z-10"
                                 >
                                   MAIN
@@ -1488,7 +1488,7 @@ export default function SellListingPortalPage() {
                                 </>
                               ) : (
                                 <>
-                                  <Upload className={`w-5 h-5 mb-1 ${slot.isMain ? "text-[#0e0f89]" : "text-slate-400"}`} />
+                                  <Upload className={`w-5 h-5 mb-1 ${slot.isMain ? "text-[#004aad]" : "text-slate-400"}`} />
                                   <span className="text-[10px] font-bold text-slate-700">{slot.lbl}</span>
                                   <span className="text-[9px] text-slate-400">Photo {idx + 1}</span>
                                 </>
@@ -1506,14 +1506,14 @@ export default function SellListingPortalPage() {
                       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                         <div>
                           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                            <Layers className="w-5 h-5 text-[#0e0f89]" />
+                            <Layers className="w-5 h-5 text-[#004aad]" />
                             <span>3. Item Dimensions &amp; Variation Child SKUs</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
                             Physical dimensions determine shipping tiers and packaging weight calculation.
                           </p>
                         </div>
-                        <span className="text-xs font-black text-[#0e0f89] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                        <span className="text-xs font-black text-[#004aad] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                           Step 3 of 5
                         </span>
                       </div>
@@ -1628,14 +1628,14 @@ export default function SellListingPortalPage() {
                       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                         <div>
                           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                            <Percent className="w-5 h-5 text-[#0e0f89]" />
+                            <Percent className="w-5 h-5 text-[#004aad]" />
                             <span>4. Dual-Marketplace Pricing &amp; GST Input Tax Credit (ITC) Benefit</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
                             Published simultaneously on <strong>1PLACEE Retail</strong> (Original inclusive price) and <strong>1PLACEE-BUSINESS</strong> (Automated GST deduction for verified business buyers).
                           </p>
                         </div>
-                        <span className="text-xs font-black text-[#0e0f89] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                        <span className="text-xs font-black text-[#004aad] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                           Step 4 of 5
                         </span>
                       </div>
@@ -1662,7 +1662,7 @@ export default function SellListingPortalPage() {
                             type="number"
                             value={b2c1PlaceePrice}
                             onChange={(e) => setB2c1PlaceePrice(e.target.value)}
-                            className="w-full px-3 py-2 text-sm font-black text-[#0e0f89] rounded-xl border-2 border-[#0e0f89] focus:outline-none"
+                            className="w-full px-3 py-2 text-sm font-black text-[#004aad] rounded-xl border-2 border-[#004aad] focus:outline-none"
                           />
                         </div>
 
@@ -1686,7 +1686,7 @@ export default function SellListingPortalPage() {
                       {/* GST Benefit Comparison Card: 1PLACEE Consumer vs 1PLACEE-BUSINESS Buyer */}
                       <div className="bg-gradient-to-br from-blue-50 via-indigo-50 to-emerald-50 border-2 border-indigo-200 rounded-3xl p-6 shadow-xs">
                         <div className="flex items-center gap-2 mb-4">
-                          <Zap className="w-5 h-5 text-[#0e0f89]" />
+                          <Zap className="w-5 h-5 text-[#004aad]" />
                           <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                             Automated Dual-Portal Customer Pricing Display
                           </h3>
@@ -1756,14 +1756,14 @@ export default function SellListingPortalPage() {
                       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                         <div>
                           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                            <Truck className="w-5 h-5 text-[#0e0f89]" />
+                            <Truck className="w-5 h-5 text-[#004aad]" />
                             <span>5. Fulfillment Channel &amp; Inventory Allocation</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
                             Choose between Merchant Self-Ship (Easy Ship) or 1PLACEE Fulfillment Warehouse fulfillment.
                           </p>
                         </div>
-                        <span className="text-xs font-black text-[#0e0f89] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                        <span className="text-xs font-black text-[#004aad] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                           Step 5 of 5
                         </span>
                       </div>
@@ -1804,7 +1804,7 @@ export default function SellListingPortalPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <label
                             className={`p-4 rounded-2xl border-2 cursor-pointer flex items-start gap-3 transition ${fulfillmentChannel === "self"
-                              ? "border-[#0e0f89] bg-blue-50/40"
+                              ? "border-[#004aad] bg-blue-50/40"
                               : "border-slate-200 bg-white"
                               }`}
                           >
@@ -1813,7 +1813,7 @@ export default function SellListingPortalPage() {
                               name="fulfillment"
                               checked={fulfillmentChannel === "self"}
                               onChange={() => setFulfillmentChannel("self")}
-                              className="mt-1 accent-[#0e0f89]"
+                              className="mt-1 accent-[#004aad]"
                             />
                             <div>
                               <span className="text-xs font-black text-slate-900 block">
@@ -1827,7 +1827,7 @@ export default function SellListingPortalPage() {
 
                           <label
                             className={`p-4 rounded-2xl border-2 cursor-pointer flex items-start gap-3 transition ${fulfillmentChannel === "fba"
-                              ? "border-[#0e0f89] bg-blue-50/40"
+                              ? "border-[#004aad] bg-blue-50/40"
                               : "border-slate-200 bg-white"
                               }`}
                           >
@@ -1836,7 +1836,7 @@ export default function SellListingPortalPage() {
                               name="fulfillment"
                               checked={fulfillmentChannel === "fba"}
                               onChange={() => setFulfillmentChannel("fba")}
-                              className="mt-1 accent-[#0e0f89]"
+                              className="mt-1 accent-[#004aad]"
                             />
                             <div>
                               <span className="text-xs font-black text-slate-900 block">
@@ -1883,7 +1883,7 @@ export default function SellListingPortalPage() {
                         e.stopPropagation();
                         setCurrentStep((prev) => Math.min(prev + 1, 5));
                       }}
-                      style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                      style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                       className="px-8 py-2.5 rounded-xl font-black text-xs transition shadow-md flex items-center gap-2 cursor-pointer active:scale-98"
                     >
                       <span>Proceed to Step {currentStep + 1}</span>

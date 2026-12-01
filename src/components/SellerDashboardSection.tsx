@@ -38,7 +38,7 @@ export const SellerDashboardSection: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider bg-blue-50 text-[#0e0f89] px-2.5 py-0.5 rounded-full border border-blue-200">
+              <span className="text-xs font-black uppercase tracking-wider bg-blue-50 text-[#004aad] px-2.5 py-0.5 rounded-full border border-blue-200">
                 1PLACEE Business Seller Hub
               </span>
               <span className="text-xs font-bold text-emerald-700 flex items-center gap-1">
@@ -54,7 +54,7 @@ export const SellerDashboardSection: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/sell"
-              style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+              style={{ backgroundColor: "#004aad", color: "#ffffff" }}
               className="px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-sm hover:opacity-95 transition"
             >
               <Plus className="w-3.5 h-3.5" />
@@ -88,11 +88,11 @@ export const SellerDashboardSection: React.FC = () => {
               key={kpi.label}
               className={`p-3 rounded-xl border transition ${
                 kpi.active
-                  ? "border-[#0e0f89] bg-blue-50/40"
+                  ? "border-[#004aad] bg-blue-50/40"
                   : "border-slate-200 bg-slate-50/50 hover:bg-white"
               }`}
             >
-              <span className="text-[11px] font-bold text-[#0e0f89] block">
+              <span className="text-[11px] font-bold text-[#004aad] block">
                 {kpi.label}
               </span>
               <span className="text-[10px] text-slate-500 block">{kpi.sub}</span>
@@ -125,7 +125,7 @@ export const SellerDashboardSection: React.FC = () => {
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-1">
           <span className="text-xs font-bold text-slate-500">Buyer Messages</span>
           <div className="text-xl font-black text-slate-900">2</div>
-          <Link href="/messages" className="text-[11px] text-[#0e0f89] font-bold hover:underline block">
+          <Link href="/messages" className="text-[11px] text-[#004aad] font-bold hover:underline block">
             Reply within 4h →
           </Link>
         </div>
@@ -170,7 +170,7 @@ export const SellerDashboardSection: React.FC = () => {
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-[#0e0f89]" />
+                <BarChart3 className="w-5 h-5 text-[#004aad]" />
                 <h3 className="text-base font-black text-slate-900">
                   Sales &amp; Order Analytics
                 </h3>
@@ -191,7 +191,7 @@ export const SellerDashboardSection: React.FC = () => {
                       onClick={() => setChartMetric(m.id)}
                       style={
                         chartMetric === m.id
-                          ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                          ? { backgroundColor: "#004aad", color: "#ffffff" }
                           : { color: "#475569" }
                       }
                       className="px-2.5 py-1 rounded-md cursor-pointer transition"
@@ -248,8 +248,8 @@ export const SellerDashboardSection: React.FC = () => {
                   <svg viewBox="0 0 400 100" preserveAspectRatio="none" className="w-full h-full overflow-visible">
                     <defs>
                       <linearGradient id="salesAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#0e0f89" stopOpacity="0.22" />
-                        <stop offset="100%" stopColor="#0e0f89" stopOpacity="0.0" />
+                        <stop offset="0%" stopColor="#004aad" stopOpacity="0.22" />
+                        <stop offset="100%" stopColor="#004aad" stopOpacity="0.0" />
                       </linearGradient>
                     </defs>
                     {/* Grid lines */}
@@ -271,7 +271,7 @@ export const SellerDashboardSection: React.FC = () => {
                     {/* Main Curve */}
                     <polyline
                       fill="none"
-                      stroke="#0e0f89"
+                      stroke="#004aad"
                       strokeWidth="2.8"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -305,7 +305,7 @@ export const SellerDashboardSection: React.FC = () => {
               </div>
               <div className="flex items-center gap-5 text-[11px] font-semibold text-slate-600 pl-8 pt-1">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-0.5 bg-[#0e0f89] inline-block" />
+                  <span className="w-3 h-0.5 bg-[#004aad] inline-block" />
                   Current Period
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -322,7 +322,7 @@ export const SellerDashboardSection: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#0e0f89]" />
+                <Sparkles className="w-4 h-4 text-[#004aad]" />
                 <span>B2B Performance Funnel</span>
               </h3>
               <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
@@ -356,7 +356,7 @@ export const SellerDashboardSection: React.FC = () => {
                 </span>
                 <Link
                   href="/sell"
-                  style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                  style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                   className="px-3 py-1.5 rounded-lg font-black text-[11px] shrink-0"
                 >
                   Act now
@@ -368,7 +368,7 @@ export const SellerDashboardSection: React.FC = () => {
                 </span>
                 <Link
                   href="/messages"
-                  style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                  style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                   className="px-3 py-1.5 rounded-lg font-black text-[11px] shrink-0"
                 >
                   Reply now
@@ -385,7 +385,7 @@ export const SellerDashboardSection: React.FC = () => {
               </span>
               <strong className="text-slate-800">VertexPro Standing Desk (VP-ESD)</strong>
             </div>
-            <Link href="/orders" className="font-bold text-[#0e0f89] hover:underline">
+            <Link href="/orders" className="font-bold text-[#004aad] hover:underline">
               View All →
             </Link>
           </div>

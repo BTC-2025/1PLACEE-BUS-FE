@@ -138,7 +138,7 @@ export default function WishlistPage() {
         <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div
-              style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+              style={{ backgroundColor: "#004aad", color: "#ffffff" }}
               className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
             >
               <Heart className="w-5 h-5 fill-white" />
@@ -160,7 +160,7 @@ export default function WishlistPage() {
               onClick={() => setActiveMode("B2B")}
               style={
                 activeMode === "B2B"
-                  ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                  ? { backgroundColor: "#004aad", color: "#ffffff" }
                   : { backgroundColor: "transparent", color: "#64748b", opacity: 0.65 }
               }
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-black transition cursor-pointer shadow-2xs"
@@ -174,7 +174,7 @@ export default function WishlistPage() {
               onClick={() => setActiveMode("B2C")}
               style={
                 activeMode === "B2C"
-                  ? { backgroundColor: "#0e0f89", color: "#ffffff" }
+                  ? { backgroundColor: "#004aad", color: "#ffffff" }
                   : { backgroundColor: "transparent", color: "#64748b", opacity: 0.65 }
               }
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-black transition cursor-pointer shadow-2xs"
@@ -241,7 +241,7 @@ export default function WishlistPage() {
                     <button
                       type="button"
                       onClick={() => showToast("Create new list modal coming soon")}
-                      className="text-xs font-bold text-slate-700 underline hover:text-[#0e0f89] cursor-pointer flex items-center gap-1"
+                      className="text-xs font-bold text-slate-700 underline hover:text-[#004aad] cursor-pointer flex items-center gap-1"
                     >
                       <Plus className="w-3 h-3" />
                       <span>Create a list</span>
@@ -326,7 +326,7 @@ export default function WishlistPage() {
                             </div>
 
                             <Link href={`/b2b/product/${item.id}`}>
-                              <h3 className="text-xs sm:text-[13px] font-bold text-slate-800 line-clamp-2 mt-3 hover:text-[#0e0f89] leading-snug">
+                              <h3 className="text-xs sm:text-[13px] font-bold text-slate-800 line-clamp-2 mt-3 hover:text-[#004aad] leading-snug">
                                 {item.title}
                               </h3>
                             </Link>
@@ -380,14 +380,14 @@ export default function WishlistPage() {
                           <div className="mt-2.5 pt-2.5 border-t border-slate-100 flex items-center gap-2">
                             <Link
                               href={`/b2b/product/${item.id}`}
-                              className="flex-1 py-1.5 px-2.5 rounded-full border border-slate-300 hover:border-[#0e0f89] text-xs font-bold text-slate-800 hover:text-[#0e0f89] text-center transition"
+                              className="flex-1 py-1.5 px-2.5 rounded-full border border-slate-300 hover:border-[#004aad] text-xs font-bold text-slate-800 hover:text-[#004aad] text-center transition"
                             >
                               Chat now
                             </Link>
                             <button
                               type="button"
                               onClick={() => showToast("Added to B2B Cart")}
-                              className="flex-1 py-1.5 px-2.5 rounded-full border border-slate-300 hover:border-[#0e0f89] text-xs font-bold text-slate-800 hover:text-[#0e0f89] text-center transition cursor-pointer"
+                              className="flex-1 py-1.5 px-2.5 rounded-full border border-slate-300 hover:border-[#004aad] text-xs font-bold text-slate-800 hover:text-[#004aad] text-center transition cursor-pointer"
                             >
                               Add to cart
                             </button>
@@ -529,7 +529,7 @@ export default function WishlistPage() {
                         <button
                           type="button"
                           onClick={() => showToast(`Added "${item.title}" to Cart`)}
-                          style={{ backgroundColor: "#0e0f89", color: "#ffffff" }}
+                          style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                           className="px-3.5 py-2 rounded-lg text-xs font-black flex items-center gap-1.5 shadow-sm hover:opacity-95 cursor-pointer transition"
                         >
                           <ShoppingCart className="w-3.5 h-3.5" />

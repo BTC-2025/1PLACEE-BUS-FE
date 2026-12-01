@@ -23,7 +23,7 @@ export const MaximizeSavingsSection: React.FC = () => {
       {/* Header: Stylized "MAXIMIZE YOUR SAVINGS" matching Screenshot 2 */}
       <div className="flex items-center justify-between mb-3 px-1">
         <div className="inline-block relative">
-          <div className="bg-[#4a148c] text-white text-xs sm:text-sm font-black uppercase px-3 py-1 tracking-wider shadow-sm border-b-2 border-black/30">
+          <div className="bg-[#004aad] rounded-xl text-white text-xs sm:text-sm font-black uppercase px-3 py-1 tracking-wider shadow-sm">
             MAXIMIZE YOUR SAVINGS
           </div>
         </div>
