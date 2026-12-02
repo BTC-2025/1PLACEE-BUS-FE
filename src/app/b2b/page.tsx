@@ -2,6 +2,7 @@
 
 import React from "react";
 import { BusinessNavbar } from "@/components/BusinessNavbar";
+import { BusinessFooter } from "@/components/BusinessFooter";
 import { B2BHeroSection } from "@/components/B2BHeroSection";
 
 export default function B2BPage() {
@@ -12,6 +13,7 @@ export default function B2BPage() {
         {/* B2B Hero Section: Left Top Categories + Center Carousel Hero Banner + Right 2 Promo Cards + More Value Adds */}
         <B2BHeroSection />
       </main>
+      <BusinessFooter />
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { BusinessNavbar } from "@/components/BusinessNavbar";
+import { BusinessFooter } from "@/components/BusinessFooter";
 import { HeroBannerWithRoundCategories } from "@/components/cards/HeroBannerWithRoundCategories";
 import { B2CHeroValueCarousel } from "@/components/cards/B2CHeroValueCarousel";
 import { ModernDealsGridSection } from "@/components/cards/ModernDealsGridSection";
@@ -139,6 +140,7 @@ export default function B2CGstPage() {
           <CategoryRowSections />
         </div>
       </main>
+      <BusinessFooter />
     </div>
   );
 }

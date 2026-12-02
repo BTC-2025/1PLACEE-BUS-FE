@@ -156,8 +156,8 @@ export const BusinessNavbar: React.FC = () => {
           >
             <img
               src="/logo.png?v=2"
-              alt="1Placee"
-              className="px-4 py-1 h-10 sm:h-10 w-auto bg-white rounded-full object-contain drop-shadow-xs"
+              alt="1Placee-bus"
+              className="px-1 py-1 h-10 sm:h-11 w-[115px] bg-white rounded-3xl  object-contain drop-shadow-xs"
             />
           </Link>
 
@@ -423,12 +423,12 @@ export const BusinessNavbar: React.FC = () => {
                 >
                   <User className="w-3.5 h-3.5 text-white stroke-[2.2]" />
                 </span>
-                <div className="flex flex-col text-left leading-tight hidden sm:flex">
+                <div className="flex flex-col text-left leading-tight  sm:flex">
                   <span className="font-bold text-sm sm:text-[15px] text-white max-w-[85px]">
                     Vinothkumar
                   </span>
                 </div>
-                <ChevronDown className="w-3.5 h-3.5 text-white" />
+                <ChevronDown className=" w-3.5 h-3.5 ml-1 text-white" />
               </button>
             ) : (
               <button
@@ -748,14 +748,14 @@ export const BusinessNavbar: React.FC = () => {
           )}
 
           {/* 3. Help & Support */}
-          <button
-            type="button"
+          <Link
+            href="/help-support"
             aria-label="Help & Support"
-            className="subnav-glass-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs sm:text-[12.5px] font-semibold cursor-pointer select-none group"
+            className={`subnav-glass-btn flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs sm:text-[12.5px] font-semibold cursor-pointer select-none group ${pathname.startsWith("/help-support") ? "is-active" : ""}`}
           >
             <Headset className="w-4 h-4 stroke-[2.2]" />
-            <span className="hidden sm:inline">Help&Support</span>
-          </button>
+            <span className="hidden sm:inline">Help&amp;Support</span>
+          </Link>
 
           {/* 4. Settings */}
           <Link
