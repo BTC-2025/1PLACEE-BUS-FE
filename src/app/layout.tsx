@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { BittoolShell } from "@/components/layout/BittoolShell";
 
 export const metadata: Metadata = {
   title: "1PLACEE Business - Universal Multi-Vendor B2B & B2C Marketplace",
@@ -32,6 +33,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased min-h-screen flex flex-col bg-[#fafafa] text-[#0F1111] overflow-x-hidden relative">
         {children}
+        <BittoolShell />
       </body>
     </html>
   );
