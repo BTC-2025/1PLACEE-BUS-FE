@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { BusinessFooter } from "@/components/BusinessFooter";
 import {
   ChevronRight,
   Clock,
@@ -84,9 +85,9 @@ export default function CategoryMasterPage() {
   // Products to display when in product view
   const currentProducts: CategoryProduct[] = selectedSubCatId
     ? CATEGORY_PRODUCTS_DATABASE[selectedSubCatId] ||
-      CATEGORY_PRODUCTS_DATABASE["fresh-fruits"] ||
-      CATEGORY_PRODUCTS_DATABASE["chips-crisps"] ||
-      []
+    CATEGORY_PRODUCTS_DATABASE["fresh-fruits"] ||
+    CATEGORY_PRODUCTS_DATABASE["chips-crisps"] ||
+    []
     : [];
 
   const seoDetails =
@@ -133,17 +134,17 @@ export default function CategoryMasterPage() {
   return (
     <div className="w-full bg-[#f8fbff] min-h-screen text-[#0F1111] pb-16 font-sans">
       <BusinessNavbar />
-      
+
       {/* MAIN 2-COLUMN VIEW (LEFT ICON RAIL + RIGHT CONTENT) */}
-      <div className="max-w-[1580px] mx-auto px-2 sm:px-4 lg:px-6 pt-4 flex flex-col md:flex-row gap-4 items-start">
-        
+      <div className="max-w-[1580px] mx-auto px-2 sm:px-4 lg:px-4 pt-1 flex flex-col md:flex-row gap-0 items-start">
+
         {/* ============================================================== */}
         {/* LEFT SIDEBAR: DYNAMIC SINGLE RAIL                             */}
         {/* State 1: When on Category list -> Shows Groceries, Fashion... (Image 2) */}
         {/* State 2: When Fresh Fruits clicked -> Directly transforms to   */}
         {/*          Fresh Fruits, Premium Fruits, Papaya... (Image 1)     */}
         {/* ============================================================== */}
-        <aside className="w-full md:w-[98px] lg:w-[108px] shrink-0 bg-white rounded-2xl border border-[#e2eaf4] shadow-xs md:sticky md:top-[74px] max-h-[calc(100vh-90px)] overflow-y-auto no-scrollbar flex md:flex-col overflow-x-auto p-1.5 gap-2">
+        <aside className="w-full md:w-[98px] lg:w-[108px] shrink-0 bg-white rounded-2xl border border-[#e2eaf4] shadow-xs md:sticky md:top-[115px] max-h-[calc(100vh-120px)] overflow-y-auto no-scrollbar flex md:flex-col overflow-x-auto p-1.5 gap-2">
           {selectedSubCatId ? (
             /* Fruit Subcategory Rail (Replaces main categories in place, exactly matching Image 1!) */
             FRUITS_SUBRAIL.map((sub) => {
@@ -152,11 +153,10 @@ export default function CategoryMasterPage() {
                 <button
                   key={sub.id}
                   onClick={() => setSelectedFruitSub(sub.id)}
-                  className={`relative flex flex-col items-center justify-center py-2.5 px-1 rounded-xl transition-all cursor-pointer group shrink-0 md:shrink md:w-full ${
-                    isSelected
-                      ? "bg-[#eaf4fe] text-[#0284c7] font-bold"
-                      : "text-[#334155] hover:text-[#0284c7] hover:bg-slate-50 font-medium"
-                  }`}
+                  className={`relative flex flex-col items-center justify-center py-2.5 px-1 rounded-xl transition-all cursor-pointer group shrink-0 md:shrink md:w-full ${isSelected
+                    ? "bg-[#eaf4fe] text-[#0284c7] font-bold"
+                    : "text-[#334155] hover:text-[#0284c7] hover:bg-slate-50 font-medium"
+                    }`}
                 >
                   {/* Active Indicator Bar on Left */}
                   {isSelected && (
@@ -174,9 +174,8 @@ export default function CategoryMasterPage() {
 
                   {/* Fruit Label */}
                   <span
-                    className={`text-[12px] leading-tight text-center px-0.5 ${
-                      isSelected ? "text-[#0284c7] font-bold" : "text-[#1e293b]"
-                    }`}
+                    className={`text-[12px] leading-tight text-center px-0.5 ${isSelected ? "text-[#0284c7] font-bold" : "text-[#1e293b]"
+                      }`}
                   >
                     {sub.name}
                   </span>
@@ -191,11 +190,10 @@ export default function CategoryMasterPage() {
                 <button
                   key={cat.id}
                   onClick={() => handleSelectCategory(cat.id)}
-                  className={`relative flex flex-col items-center justify-center p-2.5 rounded-xl transition-all cursor-pointer group shrink-0 md:shrink md:w-full ${
-                    isActive
-                      ? "bg-[#eaf4fe] text-[#0284c7] font-bold"
-                      : "text-[#64748b] hover:text-[#0f172a] hover:bg-slate-50 font-medium"
-                  }`}
+                  className={`relative flex flex-col items-center justify-center p-2.5 rounded-xl transition-all cursor-pointer group shrink-0 md:shrink md:w-full ${isActive
+                    ? "bg-[#eaf4fe] text-[#0284c7] font-bold"
+                    : "text-[#64748b] hover:text-[#0f172a] hover:bg-slate-50 font-medium"
+                    }`}
                 >
                   {/* Active Indicator Bar on Left */}
                   {isActive && (
@@ -204,11 +202,10 @@ export default function CategoryMasterPage() {
 
                   {/* Category Icon */}
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 ${
-                      isActive
-                        ? "text-[#0284c7]"
-                        : "text-[#64748b] group-hover:text-[#0f172a]"
-                    }`}
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 ${isActive
+                      ? "text-[#0284c7]"
+                      : "text-[#64748b] group-hover:text-[#0f172a]"
+                      }`}
                   >
                     {CATEGORY_ICONS[cat.id] || <span className="text-xl">{cat.icon}</span>}
                   </div>
@@ -226,12 +223,12 @@ export default function CategoryMasterPage() {
         {/* ============================================================== */}
         {/* RIGHT SIDE: SUBCATEGORIES GRID / PRODUCTS (MATCHING IMAGE 1)    */}
         {/* ============================================================== */}
-        <main className="flex-1 w-full bg-white rounded-2xl border border-[#e2eaf4] p-4 sm:p-6 shadow-xs min-h-[550px]">
-          
+        <main className="flex-1 w-full bg-white rounded-2xl border border-[#e2eaf4] p-4 sm:p-6 shadow-xs h-[610px] overflow-y-auto no-scrollbar flex md:flex-col">
+
           {/* If NO subcategory is selected, show SUBCATEGORIES matching Image 1 layout */}
           {!selectedSubCatId ? (
             <div className="space-y-6">
-              
+
               {/* Subcategories Sections */}
               {activeCategory.id === "groceries" ? (
                 <div className="space-y-8">
@@ -343,12 +340,12 @@ export default function CategoryMasterPage() {
 
             </div>
           ) : (
-            
+
             /* ============================================================== */
             /* SUBCATEGORY DETAIL VIEW: EXACT MATCH TO USER'S UPLOADED SCREENSHOT */
             /* ============================================================== */
             <div className="space-y-4">
-              
+
               {/* Top Navigation Row: Back Arrow + Category Title */}
               <div className="flex items-center gap-3">
                 <button
@@ -365,7 +362,7 @@ export default function CategoryMasterPage() {
 
               {/* Main Content: Filter Pills Bar + Grid of Products (Right side content occupies full width smoothly) */}
               <div className="space-y-4 pt-1">
-                
+
                 {/* Filter Pills Bar (Sort by, Brands, Price, Discount, All Filters with red dot) */}
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-xs font-semibold text-[#334155]">
                   <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 bg-white hover:border-gray-400 transition cursor-pointer shrink-0">
@@ -397,99 +394,98 @@ export default function CategoryMasterPage() {
 
                 {/* Products Grid matching exact image (5 cards per row, top-right heart icon, veg green square dot, Add button) */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
-                    {currentProducts.map((item) => {
-                      const isAdded = addedItemIds[item.id];
-                      return (
-                        <div
-                          key={item.id}
-                          className="bg-white rounded-2xl border border-gray-200 hover:border-[#0284c7]/40 p-2.5 flex flex-col justify-between transition-all hover:shadow-md group relative"
+                  {currentProducts.map((item) => {
+                    const isAdded = addedItemIds[item.id];
+                    return (
+                      <div
+                        key={item.id}
+                        className="bg-white rounded-2xl border border-gray-200 hover:border-[#0284c7]/40 p-2.5 flex flex-col justify-between transition-all hover:shadow-md group relative"
+                      >
+                        {/* Heart wishlist button at top-left */}
+                        <button
+                          title="Add to Wishlist"
+                          className="absolute top-2.5 left-2.5 z-10 w-6 h-6 rounded-full flex items-center justify-center text-gray-300 hover:text-red-500 transition cursor-pointer"
                         >
-                          {/* Heart wishlist button at top-left */}
-                          <button
-                            title="Add to Wishlist"
-                            className="absolute top-2.5 left-2.5 z-10 w-6 h-6 rounded-full flex items-center justify-center text-gray-300 hover:text-red-500 transition cursor-pointer"
-                          >
-                            <Heart className="w-4 h-4 fill-transparent stroke-[2]" />
-                          </button>
+                          <Heart className="w-4 h-4 fill-transparent stroke-[2]" />
+                        </button>
 
-                          {/* Product Image Box */}
-                          <Link
-                            href={
-                              ALL_PRODUCTS[item.id]
-                                ? `/products/${item.id}`
-                                : `/products/${item.id}`
-                            }
-                            className="w-full aspect-square rounded-xl bg-white flex items-center justify-center p-1 overflow-hidden relative mb-2 cursor-pointer"
-                          >
-                            <img
-                              src={item.image}
-                              alt={item.name}
-                              className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                            />
-                          </Link>
+                        {/* Product Image Box */}
+                        <Link
+                          href={
+                            ALL_PRODUCTS[item.id]
+                              ? `/products/${item.id}`
+                              : `/products/${item.id}`
+                          }
+                          className="w-full aspect-square rounded-xl bg-white flex items-center justify-center p-1 overflow-hidden relative mb-2 cursor-pointer"
+                        >
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </Link>
 
-                          {/* Weight + Veg Symbol + Add Button Row */}
-                          <div className="flex items-center justify-between gap-1 mb-1.5">
-                            <span className="text-[11px] font-semibold text-gray-500">
-                              {item.weight}
-                            </span>
+                        {/* Weight + Veg Symbol + Add Button Row */}
+                        <div className="flex items-center justify-between gap-1 mb-1.5">
+                          <span className="text-[11px] font-semibold text-gray-500">
+                            {item.weight}
+                          </span>
 
-                            <div className="flex items-center gap-1.5">
-                              {/* Green Veg Indicator Icon */}
-                              <div className="w-3.5 h-3.5 border border-emerald-600 p-[1.5px] rounded-[2px] flex items-center justify-center">
-                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                              </div>
-
-                              {/* Add Button */}
-                              <button
-                                onClick={() => handleAddProduct(item)}
-                                className={`px-3 py-0.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                                  isAdded
-                                    ? "bg-emerald-600 text-white"
-                                    : "border border-[#0284c7] text-[#0284c7] hover:bg-[#0284c7] hover:text-white"
-                                }`}
-                              >
-                                {isAdded ? "Added" : "Add"}
-                              </button>
+                          <div className="flex items-center gap-1.5">
+                            {/* Green Veg Indicator Icon */}
+                            <div className="w-3.5 h-3.5 border border-emerald-600 p-[1.5px] rounded-[2px] flex items-center justify-center">
+                              <div className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
                             </div>
+
+                            {/* Add Button */}
+                            <button
+                              onClick={() => handleAddProduct(item)}
+                              className={`px-3 py-0.5 rounded-lg text-xs font-bold transition cursor-pointer ${isAdded
+                                ? "bg-emerald-600 text-white"
+                                : "border border-[#0284c7] text-[#0284c7] hover:bg-[#0284c7] hover:text-white"
+                                }`}
+                            >
+                              {isAdded ? "Added" : "Add"}
+                            </button>
                           </div>
+                        </div>
 
-                          {/* Price Row: Bold Black Price + Strikethrough Original Price */}
-                          <div className="flex items-baseline gap-1.5 mt-0.5">
-                            <span className="text-base sm:text-lg font-black text-[#0f172a]">
-                              ₹{item.price.toLocaleString("en-IN")}
-                            </span>
-                            {item.originalPrice > item.price && (
-                              <span className="text-xs text-gray-400 line-through">
-                                ₹{item.originalPrice.toLocaleString("en-IN")}
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Product Title */}
-                          <Link
-                            href={
-                              ALL_PRODUCTS[item.id]
-                                ? `/products/${item.id}`
-                                : `/products/${item.id}`
-                            }
-                            className="text-xs text-gray-700 font-medium line-clamp-2 leading-tight mt-1 hover:text-[#0284c7] cursor-pointer"
-                          >
-                            {item.name}
-                          </Link>
-
-                          {/* Optional delivery tag if applicable */}
-                          {item.deliveryTime && (
-                            <span className="text-[10px] text-gray-400 mt-1 block">
-                              + {item.deliveryTime}
+                        {/* Price Row: Bold Black Price + Strikethrough Original Price */}
+                        <div className="flex items-baseline gap-1.5 mt-0.5">
+                          <span className="text-base sm:text-lg font-black text-[#0f172a]">
+                            ₹{item.price.toLocaleString("en-IN")}
+                          </span>
+                          {item.originalPrice > item.price && (
+                            <span className="text-xs text-gray-400 line-through">
+                              ₹{item.originalPrice.toLocaleString("en-IN")}
                             </span>
                           )}
                         </div>
-                      );
-                    })}
-                  </div>
 
+                        {/* Product Title */}
+                        <Link
+                          href={
+                            ALL_PRODUCTS[item.id]
+                              ? `/products/${item.id}`
+                              : `/products/${item.id}`
+                          }
+                          className="text-xs text-gray-700 font-medium line-clamp-2 leading-tight mt-1 hover:text-[#0284c7] cursor-pointer"
+                        >
+                          {item.name}
+                        </Link>
+
+                        {/* Optional delivery tag if applicable */}
+                        {item.deliveryTime && (
+                          <span className="text-[10px] text-gray-400 mt-1 block">
+                            + {item.deliveryTime}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
+
+              </div>
 
             </div>
           )}
@@ -498,6 +494,7 @@ export default function CategoryMasterPage() {
 
       </div>
 
+      <BusinessFooter />
     </div>
   );
 }

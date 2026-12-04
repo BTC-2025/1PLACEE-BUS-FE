@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { BittoolShell } from "@/components/layout/BittoolShell";
+import { PageContentWrapper } from "@/components/layout/PageContentWrapper";
 
 export const metadata: Metadata = {
   title: "1PLACEE Business - Universal Multi-Vendor B2B & B2C Marketplace",
@@ -32,7 +33,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6" />
       </head>
       <body className="antialiased min-h-screen flex flex-col bg-[#fafafa] text-[#0F1111] overflow-x-hidden relative">
-        {children}
+        <PageContentWrapper>{children}</PageContentWrapper>
         <BittoolShell />
       </body>
     </html>

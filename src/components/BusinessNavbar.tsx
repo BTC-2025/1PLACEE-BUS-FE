@@ -225,7 +225,7 @@ export const BusinessNavbar: React.FC = () => {
       {/* TIER 1: Main Top Navbar (64px height) */}
       {/* ========================================================================= */}
       <div
-        className="pl-3 sm:pl-3 pr-1 sm:pr-2 py-2 flex items-center justify-between h-[64px] sm:h-[64px] border-b relative z-30"
+        className="w-screen pl-3 sm:pl-3 pr-1 sm:pr-2 py-2 flex items-center justify-between h-[64px] sm:h-[64px] border-b relative z-30"
         style={{
           height: "64px",
           backgroundColor: "#004aad",
@@ -443,9 +443,8 @@ export const BusinessNavbar: React.FC = () => {
               aria-label="Notifications"
               title="Notifications"
               style={{ height: "33.6px", width: "33.6px" }}
-              className={`topnav-glass-btn rounded-full flex items-center justify-center border shadow-sm cursor-pointer relative ${
-                isNotifOpen ? "is-active" : ""
-              }`}
+              className={`topnav-glass-btn rounded-full flex items-center justify-center border shadow-sm cursor-pointer relative ${isNotifOpen ? "is-active" : ""
+                }`}
             >
               <Bell className="w-5 h-5 text-white stroke-[2] transition-colors" />
               {unreadNotifCount > 0 && (
@@ -493,22 +492,20 @@ export const BusinessNavbar: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setNotifFilter("all")}
-                    className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition ${
-                      notifFilter === "all"
-                        ? "bg-[#004aad] text-white"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                    }`}
+                    className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition ${notifFilter === "all"
+                      ? "bg-[#004aad] text-white"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      }`}
                   >
                     All ({notifications.length})
                   </button>
                   <button
                     type="button"
                     onClick={() => setNotifFilter("unread")}
-                    className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition ${
-                      notifFilter === "unread"
-                        ? "bg-[#004aad] text-white"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                    }`}
+                    className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition ${notifFilter === "unread"
+                      ? "bg-[#004aad] text-white"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      }`}
                   >
                     Unread ({unreadNotifCount})
                   </button>
@@ -529,9 +526,8 @@ export const BusinessNavbar: React.FC = () => {
                           );
                           setIsNotifOpen(false);
                         }}
-                        className={`block px-4 py-3 transition hover:bg-slate-50 ${
-                          n.unread ? "bg-blue-50/50" : "bg-white"
-                        }`}
+                        className={`block px-4 py-3 transition hover:bg-slate-50 ${n.unread ? "bg-blue-50/50" : "bg-white"
+                          }`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <p className="text-xs font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
@@ -539,17 +535,16 @@ export const BusinessNavbar: React.FC = () => {
                               <span className="w-2 h-2 rounded-full bg-[#004aad] shrink-0" />
                             )}
                             <span
-                              className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wide shrink-0 ${
-                                n.source === "RFQ"
-                                  ? "bg-purple-100 text-purple-700"
-                                  : n.source === "B2B"
-                                    ? "bg-blue-100 text-[#004aad]"
-                                    : n.source === "SELL"
-                                      ? "bg-amber-100 text-amber-800"
-                                      : n.source === "B2C"
-                                        ? "bg-emerald-100 text-emerald-700"
-                                        : "bg-slate-100 text-slate-700"
-                              }`}
+                              className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wide shrink-0 ${n.source === "RFQ"
+                                ? "bg-purple-100 text-purple-700"
+                                : n.source === "B2B"
+                                  ? "bg-blue-100 text-[#004aad]"
+                                  : n.source === "SELL"
+                                    ? "bg-amber-100 text-amber-800"
+                                    : n.source === "B2C"
+                                      ? "bg-emerald-100 text-emerald-700"
+                                      : "bg-slate-100 text-slate-700"
+                                }`}
                             >
                               {n.source}
                             </span>
@@ -762,7 +757,7 @@ export const BusinessNavbar: React.FC = () => {
           </div>
 
           {/* Vertical Divider Line */}
-          <div className="h-7 w-[1.5px] bg-white/30 ml-0.5 mr-1" />
+          <div className="h-7 w-[1.5px] bg-white/30 ml-0.5 mr-1.5" />
 
           {/* 7. Bittool / Preferences Icon Button */}
           <button
@@ -771,9 +766,8 @@ export const BusinessNavbar: React.FC = () => {
             aria-label="Preferences & Bittool"
             title="Preferences & Bittool"
             style={{ height: "33.6px", width: "33.6px" }}
-            className={`topnav-glass-btn rounded-full flex items-center justify-center border shadow-sm cursor-pointer overflow-hidden mr-0.5 ${
-              isQuickBarOpen ? "is-active" : ""
-            }`}
+            className={`topnav-glass-btn rounded-full flex items-center justify-center border shadow-sm cursor-pointer overflow-hidden mr-1.5 ${isQuickBarOpen ? "is-active" : ""
+              }`}
           >
             <img
               src="/bittool-icon.png"
@@ -794,7 +788,7 @@ export const BusinessNavbar: React.FC = () => {
           height: "48px",
           backgroundColor: "#f0f0fbff"
         }}
-        className="bg-white pl-3 sm:pl-3 pr-3 sm:pr-3 py-1 flex items-center justify-between gap-3 text-[13px] h-[48px] border-b border-gray-200/80 shadow-2xs relative z-10 select-none"
+        className="bg-white pl-4 sm:pl-4 pr-4 sm:pr-4 py-1 flex items-center justify-between gap-3 text-[13px] h-[48px] border-b border-gray-200/80 shadow-2xs relative z-10 select-none"
       >
         {/* Left Side: Categories Button & Expandable Search Bar */}
         {!isHomeActive ? (
