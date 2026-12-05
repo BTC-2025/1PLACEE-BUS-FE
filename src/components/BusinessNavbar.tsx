@@ -22,12 +22,63 @@ import {
   Mic,
   Sparkles,
   LocateFixed,
+  Plus,
+  Check,
+  X,
+  Package,
+  ClipboardList,
+  MessageSquare,
 } from "lucide-react";
 import { CategoriesCarouselMegaMenu } from "./CategoriesCarouselMegaMenu";
 import { useQuickSidebarStore } from "@/stores/quickSidebarStore";
 
+const AVAILABLE_HOME_SHORTCUTS = [
+  { id: "add-products", label: "Add Products", href: "/sell" },
+  { id: "manage-orders", label: "Manage Orders", href: "/orders" },
+  { id: "rfq-market", label: "RFQ Market", href: "/rfq" },
+  { id: "buyer-messages", label: "Buyer Messages", href: "/messages" },
+  { id: "b2c-gst", label: "B2C & GST", href: "/b2c-gst" },
+  { id: "settings", label: "Settings", href: "/settings" },
+];
+
+const DEFAULT_SHORTCUT_IDS = ["add-products", "manage-orders", "rfq-market"];
+
 export const BusinessNavbar: React.FC = () => {
   const pathname = usePathname();
+
+  // Home subnav selected shortcut IDs (max 3)
+  const [selectedShortcutIds, setSelectedShortcutIds] = useState<string[]>(DEFAULT_SHORTCUT_IDS);
+  const [isShortcutModalOpen, setIsShortcutModalOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("1placee_bus_home_shortcut_ids");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) setSelectedShortcutIds(parsed.slice(0, 3));
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleHomeShortcut = (id: string) => {
+    setSelectedShortcutIds((prev) => {
+      let next: string[];
+      if (prev.includes(id)) {
+        next = prev.filter((x) => x !== id);
+      } else {
+        if (prev.length >= 3) return prev;
+        next = [...prev, id];
+      }
+      try {
+        localStorage.setItem("1placee_bus_home_shortcut_ids", JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
   const router = useRouter();
   const { isSidebarOpen: isQuickBarOpen, toggleSidebar: toggleQuickSidebar } = useQuickSidebarStore();
 
@@ -103,7 +154,7 @@ export const BusinessNavbar: React.FC = () => {
       id: "b5",
       source: "Orders",
       title: "Trade Escrow Released",
-      desc: "₹1,45,000 escrow payment released after delivery confirmation.",
+      desc: "â‚¹1,45,000 escrow payment released after delivery confirmation.",
       time: "2d ago",
       unread: false,
       href: "/orders",
@@ -944,7 +995,154 @@ export const BusinessNavbar: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="shrink-0 w-0" />
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar z-10">
+            {selectedShortcutIds.map((id) => {
+              const sc = AVAILABLE_HOME_SHORTCUTS.find((item) => item.id === id);
+              if (!sc) return null;
+              const IconComp =
+                sc.id === "add-products"
+                  ? Package
+                  : sc.id === "manage-orders"
+                  ? ClipboardList
+                  : sc.id === "rfq-market"
+                  ? Target
+                  : sc.id === "buyer-messages"
+                  ? MessageSquare
+                  : sc.id === "b2c-gst"
+                  ? Store
+                  : Settings;
+
+              return (
+                <Link
+                  key={sc.id}
+                  href={sc.href}
+                  className={`subnav-glass-btn h-8 px-3.5 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 ${
+                    pathname.startsWith(sc.href) ? "is-active" : ""
+                  }`}
+                >
+                  <IconComp className="w-3.5 h-3.5 text-[#004aad]" />
+                  <span>{sc.label}</span>
+                </Link>
+              );
+            })}
+
+            {/* 4th Button: + Shortcut (opens Manage Shortcuts modal) */}
+            <button
+              type="button"
+              onClick={() => setIsShortcutModalOpen(true)}
+              className="h-8 px-3.5 rounded-full border border-dashed border-[#004aad]/50 bg-white/70 hover:bg-white text-xs font-bold flex items-center gap-1 shrink-0 cursor-pointer text-[#004aad] transition"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Shortcut</span>
+            </button>
+
+            {/* Manage Shortcuts Modal */}
+            {isShortcutModalOpen && (
+              <div className="fixed inset-0 z-[100] bg-black/40 flex items-center justify-center p-4">
+                <div className="bg-white rounded-2xl shadow-xl border border-gray-200 w-full max-w-md overflow-hidden">
+                  <div className="px-5 pt-4 pb-3 border-b border-gray-100 flex items-start justify-between">
+                    <div>
+                      <h3 className="text-base font-black text-gray-900">Manage Shortcuts</h3>
+                      <p className="text-xs text-gray-500 mt-0.5">
+                        Select quick actions for your dashboard.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setIsShortcutModalOpen(false)}
+                      className="p-1 rounded-full hover:bg-gray-100 text-gray-500 cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="p-4 space-y-2.5 max-h-[60vh] overflow-y-auto">
+                    <p className="text-[11px] font-bold tracking-wider text-[#004aad] uppercase">
+                      {selectedShortcutIds.length} / 3 SELECTED
+                    </p>
+
+                    {AVAILABLE_HOME_SHORTCUTS.map((sc) => {
+                      const isSelected = selectedShortcutIds.includes(sc.id);
+                      const isDisabled = !isSelected && selectedShortcutIds.length >= 3;
+                      const IconComp =
+                        sc.id === "add-products"
+                          ? Package
+                          : sc.id === "manage-orders"
+                          ? ClipboardList
+                          : sc.id === "rfq-market"
+                          ? Target
+                          : sc.id === "buyer-messages"
+                          ? MessageSquare
+                          : sc.id === "b2c-gst"
+                          ? Store
+                          : Settings;
+
+                      return (
+                        <button
+                          key={sc.id}
+                          type="button"
+                          disabled={isDisabled}
+                          onClick={() => toggleHomeShortcut(sc.id)}
+                          className={`w-full p-3 rounded-xl border flex items-center justify-between text-left transition cursor-pointer ${
+                            isSelected
+                              ? "border-[#004aad] bg-blue-50/70"
+                              : isDisabled
+                              ? "border-gray-200 bg-gray-50 opacity-50 cursor-not-allowed"
+                              : "border-gray-200 bg-gray-50/60 hover:border-blue-300"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <div
+                              className={`w-9 h-9 rounded-full flex items-center justify-center ${
+                                isSelected
+                                  ? "bg-[#004aad]/15 text-[#004aad]"
+                                  : "bg-white text-gray-600 border border-gray-200"
+                              }`}
+                            >
+                              <IconComp className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <p
+                                className={`text-xs font-bold ${
+                                  isSelected ? "text-[#004aad]" : "text-gray-900"
+                                }`}
+                              >
+                                {sc.label}
+                              </p>
+                              <p className="text-[10px] text-gray-500">Page Link</p>
+                            </div>
+                          </div>
+                          <div
+                            className={`w-6 h-6 rounded-full flex items-center justify-center border ${
+                              isSelected
+                                ? "border-[#004aad] bg-[#004aad] text-white"
+                                : "border-gray-300 text-gray-400"
+                            }`}
+                          >
+                            {isSelected ? (
+                              <Check className="w-3.5 h-3.5" />
+                            ) : (
+                              <Plus className="w-3.5 h-3.5" />
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="p-4 border-t border-gray-100">
+                    <button
+                      type="button"
+                      onClick={() => setIsShortcutModalOpen(false)}
+                      className="w-full py-2.5 rounded-xl bg-[#004aad] hover:bg-[#003a8c] text-white text-xs font-bold cursor-pointer"
+                    >
+                      Done
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         )}
 
         {/* Right Fixed Group: RFQ + Messages (Only in B2B/Wholesale modes) + Help&Support + Settings */}

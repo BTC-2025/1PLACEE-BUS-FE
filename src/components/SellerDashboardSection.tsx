@@ -50,35 +50,6 @@ export const SellerDashboardSection: React.FC = () => {
               Welcome back, Vinothkumar (VERTEX CLOUD SOLUTIONS PVT LTD)
             </h2>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href="/sell"
-              style={{ backgroundColor: "#004aad", color: "#ffffff" }}
-              className="px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-sm hover:opacity-95 transition"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Add products</span>
-            </Link>
-            <Link
-              href="/orders"
-              className="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition"
-            >
-              Manage orders
-            </Link>
-            <Link
-              href="/rfq"
-              className="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition"
-            >
-              RFQ Market
-            </Link>
-            <Link
-              href="/messages"
-              className="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-800 transition"
-            >
-              Buyer Messages
-            </Link>
-          </div>
         </div>
 
         {/* Amazon-style 7-Column Top KPI Strip */}

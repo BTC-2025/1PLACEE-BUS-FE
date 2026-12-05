@@ -63,13 +63,14 @@ export const B2BHeroSection: React.FC = () => {
   };
 
   return (
-    <section className="w-full bg-[#f4f7f9] py-3.5 sm:py-5 select-none">
+    <section className="w-full bg-[#f4f7f9] py-2 sm:py-1
+     select-none">
       <div className="max-w-[1530px] mx-auto px-3 sm:px-6">
         {/* ========================================================================= */}
         {/* 2-COLUMN MAIN HERO LAYOUT (Medium-Height Carousel Left + 4 Cards Right) */}
         {/* ========================================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
-          
+
           {/* ---------------- 1. LEFT SIDE: MEDIUM-HEIGHT CAROUSEL BANNER (8 Cols) ---------------- */}
           <div
             className="lg:col-span-8 relative rounded-2xl overflow-hidden border border-slate-200/90 shadow-md bg-white h-[260px] sm:h-[300px] md:h-[320px] flex flex-col group"
@@ -125,9 +126,8 @@ export const B2BHeroSection: React.FC = () => {
                   type="button"
                   onClick={() => setCurrentSlide(idx)}
                   aria-label={`Go to slide ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    currentSlide === idx ? "w-6 bg-white shadow-xs" : "w-2 bg-white/60 hover:bg-white"
-                  }`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${currentSlide === idx ? "w-6 bg-white shadow-xs" : "w-2 bg-white/60 hover:bg-white"
+                    }`}
                 />
               ))}
             </div>
@@ -135,7 +135,7 @@ export const B2BHeroSection: React.FC = () => {
 
           {/* ---------------- 2. RIGHT SIDE: FOUR 2x2 FEATURE CARDS (4 Cols) ---------------- */}
           <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 h-auto lg:h-[260px] sm:lg:h-[300px] md:lg:h-[320px]">
-            
+
             {/* Card 1: Global Reach (Blue) */}
             <Link
               href="/sell"

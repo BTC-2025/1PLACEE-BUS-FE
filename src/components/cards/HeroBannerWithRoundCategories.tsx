@@ -73,7 +73,7 @@ export const HeroBannerWithRoundCategories: React.FC = () => {
     <div style={{ paddingTop: "2px" }} className="w-full space-y-3 select-none">
       {/* ================= 1. BANNER CAROUSEL WITH SLIGHT LEFT & RIGHT SPACE ================= */}
       <div
-        className="w-full  px-2.5 sm:px-4 lg:px-6 max-w-[1530px] mx-auto pt-0 sm:pt-0">
+        className="w-full  px-2.5 sm:px-4 lg:px-6 max-w-[1530px] mx-auto pt-0.5 sm:pt-0.5">
         <div className="relative w-full overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-300 rounded-2xl border border-gray-200/70 bg-white">
           <Link href={slide.href} className="block w-full cursor-pointer relative group">
             <div className="w-full relative flex items-center justify-center">

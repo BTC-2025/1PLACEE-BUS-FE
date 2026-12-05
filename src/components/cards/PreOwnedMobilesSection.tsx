@@ -60,7 +60,7 @@ export const PreOwnedMobilesSection: React.FC = () => {
             setActiveTab("laptops");
             if (scrollRef.current) scrollRef.current.scrollLeft = 0;
           }}
-          className={`text-base sm:text-lg font-semibold tracking-tight pb-1.5 cursor-pointer relative transition-colors ${activeTab === "laptops"
+          className={`text-lg sm:text-xl font-bold tracking-tight pb-1.5 cursor-pointer relative transition-colors ${activeTab === "laptops"
             ? "text-gray-900 after:absolute after:bottom-[-9px] after:left-0 after:right-0 after:h-[2.5px] after:bg-[#727275]"
             : "text-gray-500 hover:text-gray-800"
             }`}
@@ -73,7 +73,7 @@ export const PreOwnedMobilesSection: React.FC = () => {
             setActiveTab("more");
             if (scrollRef.current) scrollRef.current.scrollLeft = 0;
           }}
-          className={`text-base sm:text-lg font-semibold tracking-tight pb-1.5 cursor-pointer relative transition-colors ${activeTab === "more"
+          className={`text-lg sm:text-xl font-bold tracking-tight pb-1.5 cursor-pointer relative transition-colors ${activeTab === "more"
             ? "text-gray-900 after:absolute after:bottom-[-9px] after:left-0 after:right-0 after:h-[2.5px] after:bg-[#727275]"
             : "text-gray-500 hover:text-gray-800"
             }`}
