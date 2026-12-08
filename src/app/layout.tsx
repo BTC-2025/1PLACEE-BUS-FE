@@ -13,8 +13,8 @@ export const metadata: Metadata = {
       { url: "/favicon.png?v=6", type: "image/png" },
       { url: "/icon.png?v=6", type: "image/png" },
     ],
-    shortcut: "/favicon.ico?v=6",
-    apple: "/apple-touch-icon.png?v=6",
+    shortcut: "/favicon.ico?v=7",
+    apple: "/apple-touch-icon.png?v=7",
   },
 };
 
@@ -26,11 +26,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/favicon.ico?v=6" sizes="any" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=6" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=6" />
-        <link rel="shortcut icon" href="/favicon.ico?v=6" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6" />
+        <link rel="icon" href="/favicon.ico?v=7" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=7" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=7" />
+        <link rel="shortcut icon" href="/favicon.ico?v=7" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7" />
       </head>
       <body className="antialiased min-h-screen flex flex-col bg-[#fafafa] text-[#0F1111] overflow-x-hidden relative">
         <PageContentWrapper>{children}</PageContentWrapper>

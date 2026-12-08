@@ -107,11 +107,28 @@ export default function HelpSupportPage() {
     return matchesCat && matchesQuery;
   });
 
-  const handleSubmitTicket = (e: React.FormEvent) => {
+  const handleSubmitTicket = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!subject.trim() || !message.trim()) return;
     const generatedId = `B2B-${Math.floor(100000 + Math.random() * 900000)}`;
     setTicketId(generatedId);
+    try {
+      await fetch("http://localhost:4000/api/v1/admin/tickets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Vertex Cloud Solutions",
+          email: "business@1placee.com",
+          platform: "B2B",
+          subject: `${subject.trim()} — ${message.trim()}`,
+          category: "B2B Help & Support",
+          referenceId: referenceId.trim() || generatedId,
+          priority: "High",
+        }),
+      });
+    } catch {
+      // keep local confirmation even if backend is offline
+    }
     setSubject("");
     setReferenceId("");
     setMessage("");

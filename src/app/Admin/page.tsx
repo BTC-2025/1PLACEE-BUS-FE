@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { useAdminConsoleStore } from "@/stores/adminConsoleStore";
+import { fetchAdminOverview } from "@/lib/apiClient";
 import {
   FileCheck2,
   MessageSquareWarning,
@@ -19,9 +20,22 @@ export default function AdminOverviewPage() {
   const { currentStaff, kycQueue, catalogQueue, disputes, b2bClients, auditLogs } =
     useAdminConsoleStore();
 
-  const pendingKyc = kycQueue.filter((k) => k.status === "Pending").length;
-  const openDisputes = disputes.filter((d) => d.status !== "Resolved").length;
-  const flaggedListings = catalogQueue.filter((c) => c.status === "Pending Review").length;
+  const [dbOverview, setDbOverview] = useState<{
+    pendingKyc: number;
+    openTickets: number;
+    pendingProducts: number;
+    totalOrders: number;
+  } | null>(null);
+
+  useEffect(() => {
+    fetchAdminOverview().then((data) => {
+      if (data) setDbOverview(data);
+    });
+  }, []);
+
+  const pendingKyc = dbOverview ? dbOverview.pendingKyc : kycQueue.filter((k) => k.status === "Pending").length;
+  const openDisputes = dbOverview ? dbOverview.openTickets : disputes.filter((d) => d.status !== "Resolved").length;
+  const flaggedListings = dbOverview ? dbOverview.pendingProducts : catalogQueue.filter((c) => c.status === "Pending Review").length;
   const totalCreditUsed = b2bClients.reduce((acc, c) => acc + c.creditUsed, 0);
 
   return (

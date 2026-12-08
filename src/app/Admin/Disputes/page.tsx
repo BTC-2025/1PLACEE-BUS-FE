@@ -1,16 +1,58 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
-import { useAdminConsoleStore } from "@/stores/adminConsoleStore";
+import { useAdminConsoleStore, DisputeTicket } from "@/stores/adminConsoleStore";
+import { API_BASE_URL } from "@/lib/apiClient";
 import { MessageSquareWarning, Send } from "lucide-react";
 
 export default function AdminDisputesPage() {
   const { disputes, resolveDispute } = useAdminConsoleStore();
+  const [liveTickets, setLiveTickets] = useState<DisputeTicket[]>([]);
   const [selectedId, setSelectedId] = useState(disputes[0]?.id || "");
   const [replyText, setReplyText] = useState("");
 
-  const selected = disputes.find((d) => d.id === selectedId) || disputes[0];
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/admin/tickets`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((rows: Array<{ id: string; platform: string; referenceId: string; subject: string; category: string; status: string; createdAt: string; user?: { name?: string } }>) => {
+        if (!Array.isArray(rows)) return;
+        const mapped: DisputeTicket[] = rows.map((r) => ({
+          id: r.id.slice(0, 8).toUpperCase(),
+          platform: r.platform === "B2B" ? "1PLACEE-BUS" : "1PLACEE",
+          buyerName: r.user?.name || "Marketplace User",
+          sellerName: "Support Desk",
+          orderId: r.referenceId,
+          amount: "Support",
+          claimType: "A-to-Z Guarantee",
+          status:
+            r.status === "RESOLVED"
+              ? "Resolved"
+              : r.status === "ESCALATED"
+              ? "Escalated"
+              : r.status === "IN_PROGRESS"
+              ? "In Progress"
+              : "Open",
+          messages: [
+            {
+              id: `msg-${r.id}`,
+              sender: r.user?.name || "Marketplace User",
+              role: "Buyer",
+              text: r.subject,
+              time: new Date(r.createdAt).toLocaleTimeString("en-IN", {
+                hour: "2-digit",
+                minute: "2-digit",
+              }),
+            },
+          ],
+        }));
+        setLiveTickets(mapped);
+      })
+      .catch(() => {});
+  }, []);
+
+  const allDisputes = [...liveTickets, ...disputes];
+  const selected = allDisputes.find((d) => d.id === selectedId) || allDisputes[0];
 
   const handleSend = () => {
     if (!selected || !replyText.trim()) return;
@@ -33,7 +75,7 @@ export default function AdminDisputesPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div className="lg:col-span-5 space-y-2.5">
-            {disputes.map((d) => (
+            {allDisputes.map((d) => (
               <button
                 key={d.id}
                 type="button"
