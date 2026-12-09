@@ -99,6 +99,7 @@ export default function HelpSupportPage() {
   const [priority, setPriority] = useState("Normal");
   const [message, setMessage] = useState("");
   const [ticketId, setTicketId] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const filteredFaqs = FAQS.filter((f) => {
     const matchesCat = selectedCat === "all" || f.cat === selectedCat;
@@ -111,10 +112,10 @@ export default function HelpSupportPage() {
   const handleSubmitTicket = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!subject.trim() || !message.trim()) return;
-    const generatedId = `B2B-${Math.floor(100000 + Math.random() * 900000)}`;
-    setTicketId(generatedId);
+    setSubmitError(null);
+    setTicketId(null);
     try {
-      await fetch(`${API_BASE_URL}/admin/tickets`, {
+      const res = await fetch(`${API_BASE_URL}/admin/tickets`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -123,16 +124,20 @@ export default function HelpSupportPage() {
           platform: "B2B",
           subject: `${subject.trim()} — ${message.trim()}`,
           category: "B2B Help & Support",
-          referenceId: referenceId.trim() || generatedId,
+          referenceId: referenceId.trim() || undefined,
           priority: "High",
         }),
       });
-    } catch {
-      // keep local confirmation even if backend is offline
+      if (!res.ok) throw new Error(`Server returned ${res.status}`);
+      const ticket = await res.json();
+      setTicketId(ticket.referenceId || ticket.id);
+      setSubject("");
+      setReferenceId("");
+      setMessage("");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Could not submit. Please try again.";
+      setSubmitError(msg);
     }
-    setSubject("");
-    setReferenceId("");
-    setMessage("");
   };
 
   return (
@@ -254,6 +259,11 @@ export default function HelpSupportPage() {
               )}
 
               <form onSubmit={handleSubmitTicket} className="space-y-3">
+              {submitError && (
+                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+                  {submitError}
+                </div>
+              )}
                 <div>
                   <label className="block text-xs font-bold text-gray-700 mb-1">Topic *</label>
                   <select
