@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { useAdminConsoleStore } from "@/stores/adminConsoleStore";
-import { fetchAdminOverview } from "@/lib/apiClient";
+import { fetchAdminOverview, fetchAdminTickets, AdminTicketRow } from "@/lib/apiClient";
 import {
   FileCheck2,
   MessageSquareWarning,
@@ -27,10 +27,13 @@ export default function AdminOverviewPage() {
     totalOrders: number;
   } | null>(null);
 
+  const [dbTickets, setDbTickets] = useState<AdminTicketRow[] | null>(null);
+
   useEffect(() => {
     fetchAdminOverview().then((data) => {
       if (data) setDbOverview(data);
     });
+    fetchAdminTickets().then(setDbTickets);
   }, []);
 
   const pendingKyc = dbOverview ? dbOverview.pendingKyc : kycQueue.filter((k) => k.status === "Pending").length;
@@ -131,25 +134,38 @@ export default function AdminOverviewPage() {
                     </Link>
                   </div>
                 ))}
-              {disputes
-                .filter((d) => d.status !== "Resolved")
-                .map((d) => (
-                  <div key={d.id} className="py-2.5 flex items-center justify-between gap-2">
-                    <div>
-                      <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 text-[10px] font-bold mr-2">
-                        DISPUTE
-                      </span>
-                      <span className="font-bold text-slate-900">{d.id}</span> · {d.claimType} ({d.amount})
-                    </div>
-                    <Link
-                      href="/Admin/Disputes"
-                      className="text-[#004aad] font-bold flex items-center gap-1 hover:underline shrink-0"
-                    >
-                      <span>Resolve</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </Link>
+              {(dbTickets
+                ? dbTickets
+                    .filter((t) => t.status !== "RESOLVED")
+                    .map((t) => ({
+                      id: t.id,
+                      title: t.referenceId,
+                      detail: t.subject.slice(0, 60),
+                    }))
+                : disputes
+                    .filter((d) => d.status !== "Resolved")
+                    .map((d) => ({
+                      id: d.id,
+                      title: d.id,
+                      detail: `${d.claimType} (${d.amount})`,
+                    }))
+              ).map((d) => (
+                <div key={d.id} className="py-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 text-[10px] font-bold mr-2">
+                      DISPUTE
+                    </span>
+                    <span className="font-bold text-slate-900">{d.title}</span> · {d.detail}
                   </div>
-                ))}
+                  <Link
+                    href="/Admin/Disputes"
+                    className="text-[#004aad] font-bold flex items-center gap-1 hover:underline shrink-0"
+                  >
+                    <span>Resolve</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </div>
+              ))}
             </div>
           </div>
 

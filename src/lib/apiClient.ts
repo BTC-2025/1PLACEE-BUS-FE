@@ -18,3 +18,28 @@ export async function fetchAdminOverview(): Promise<{
   }
 }
 
+
+export interface AdminTicketRow {
+  id: string;
+  platform: string;
+  referenceId: string;
+  subject: string;
+  category: string;
+  priority?: string;
+  status: string;
+  createdAt: string;
+  user?: { name?: string };
+}
+
+export async function fetchAdminTickets(): Promise<AdminTicketRow[] | null> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/admin/tickets`, {
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return Array.isArray(rows) ? rows : null;
+  } catch {
+    return null;
+  }
+}
