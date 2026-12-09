@@ -136,19 +136,19 @@ export default function AdminOverviewPage() {
                 ))}
               {(dbTickets
                 ? dbTickets
-                    .filter((t) => t.status !== "RESOLVED")
-                    .map((t) => ({
-                      id: t.id,
-                      title: t.referenceId,
-                      detail: t.subject.slice(0, 60),
-                    }))
+                  .filter((t) => t.status !== "RESOLVED")
+                  .map((t) => ({
+                    id: t.id,
+                    title: t.referenceId,
+                    detail: t.subject.slice(0, 60),
+                  }))
                 : disputes
-                    .filter((d) => d.status !== "Resolved")
-                    .map((d) => ({
-                      id: d.id,
-                      title: d.id,
-                      detail: `${d.claimType} (${d.amount})`,
-                    }))
+                  .filter((d) => d.status !== "Resolved")
+                  .map((d) => ({
+                    id: d.id,
+                    title: d.id,
+                    detail: `${d.claimType} (${d.amount})`,
+                  }))
               ).map((d) => (
                 <div key={d.id} className="py-2.5 flex items-center justify-between gap-2">
                   <div>
