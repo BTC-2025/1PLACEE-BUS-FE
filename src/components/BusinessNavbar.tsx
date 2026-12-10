@@ -446,7 +446,7 @@ export const BusinessNavbar: React.FC = () => {
               : "center-nav-inactive"
               }`}
           >
-            B2C
+            B2CS
           </Link>
           <Link
             href="/orders"
@@ -1003,22 +1003,21 @@ export const BusinessNavbar: React.FC = () => {
                 sc.id === "add-products"
                   ? Package
                   : sc.id === "manage-orders"
-                  ? ClipboardList
-                  : sc.id === "rfq-market"
-                  ? Target
-                  : sc.id === "buyer-messages"
-                  ? MessageSquare
-                  : sc.id === "b2c-gst"
-                  ? Store
-                  : Settings;
+                    ? ClipboardList
+                    : sc.id === "rfq-market"
+                      ? Target
+                      : sc.id === "buyer-messages"
+                        ? MessageSquare
+                        : sc.id === "b2c-gst"
+                          ? Store
+                          : Settings;
 
               return (
                 <Link
                   key={sc.id}
                   href={sc.href}
-                  className={`subnav-glass-btn h-8 px-3.5 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 ${
-                    pathname.startsWith(sc.href) ? "is-active" : ""
-                  }`}
+                  className={`subnav-glass-btn h-8 px-3.5 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 ${pathname.startsWith(sc.href) ? "is-active" : ""
+                    }`}
                 >
                   <IconComp className="w-3.5 h-3.5 text-[#004aad]" />
                   <span>{sc.label}</span>
@@ -1068,14 +1067,14 @@ export const BusinessNavbar: React.FC = () => {
                         sc.id === "add-products"
                           ? Package
                           : sc.id === "manage-orders"
-                          ? ClipboardList
-                          : sc.id === "rfq-market"
-                          ? Target
-                          : sc.id === "buyer-messages"
-                          ? MessageSquare
-                          : sc.id === "b2c-gst"
-                          ? Store
-                          : Settings;
+                            ? ClipboardList
+                            : sc.id === "rfq-market"
+                              ? Target
+                              : sc.id === "buyer-messages"
+                                ? MessageSquare
+                                : sc.id === "b2c-gst"
+                                  ? Store
+                                  : Settings;
 
                       return (
                         <button
@@ -1083,29 +1082,26 @@ export const BusinessNavbar: React.FC = () => {
                           type="button"
                           disabled={isDisabled}
                           onClick={() => toggleHomeShortcut(sc.id)}
-                          className={`w-full p-3 rounded-xl border flex items-center justify-between text-left transition cursor-pointer ${
-                            isSelected
+                          className={`w-full p-3 rounded-xl border flex items-center justify-between text-left transition cursor-pointer ${isSelected
                               ? "border-[#004aad] bg-blue-50/70"
                               : isDisabled
-                              ? "border-gray-200 bg-gray-50 opacity-50 cursor-not-allowed"
-                              : "border-gray-200 bg-gray-50/60 hover:border-blue-300"
-                          }`}
+                                ? "border-gray-200 bg-gray-50 opacity-50 cursor-not-allowed"
+                                : "border-gray-200 bg-gray-50/60 hover:border-blue-300"
+                            }`}
                         >
                           <div className="flex items-center gap-3">
                             <div
-                              className={`w-9 h-9 rounded-full flex items-center justify-center ${
-                                isSelected
+                              className={`w-9 h-9 rounded-full flex items-center justify-center ${isSelected
                                   ? "bg-[#004aad]/15 text-[#004aad]"
                                   : "bg-white text-gray-600 border border-gray-200"
-                              }`}
+                                }`}
                             >
                               <IconComp className="w-4 h-4" />
                             </div>
                             <div>
                               <p
-                                className={`text-xs font-bold ${
-                                  isSelected ? "text-[#004aad]" : "text-gray-900"
-                                }`}
+                                className={`text-xs font-bold ${isSelected ? "text-[#004aad]" : "text-gray-900"
+                                  }`}
                               >
                                 {sc.label}
                               </p>
@@ -1113,11 +1109,10 @@ export const BusinessNavbar: React.FC = () => {
                             </div>
                           </div>
                           <div
-                            className={`w-6 h-6 rounded-full flex items-center justify-center border ${
-                              isSelected
+                            className={`w-6 h-6 rounded-full flex items-center justify-center border ${isSelected
                                 ? "border-[#004aad] bg-[#004aad] text-white"
                                 : "border-gray-300 text-gray-400"
-                            }`}
+                              }`}
                           >
                             {isSelected ? (
                               <Check className="w-3.5 h-3.5" />
