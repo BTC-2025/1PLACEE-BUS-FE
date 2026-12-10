@@ -446,7 +446,7 @@ export const BusinessNavbar: React.FC = () => {
               : "center-nav-inactive"
               }`}
           >
-            B2CS
+            B2C
           </Link>
           <Link
             href="/orders"
@@ -1083,17 +1083,17 @@ export const BusinessNavbar: React.FC = () => {
                           disabled={isDisabled}
                           onClick={() => toggleHomeShortcut(sc.id)}
                           className={`w-full p-3 rounded-xl border flex items-center justify-between text-left transition cursor-pointer ${isSelected
-                              ? "border-[#004aad] bg-blue-50/70"
-                              : isDisabled
-                                ? "border-gray-200 bg-gray-50 opacity-50 cursor-not-allowed"
-                                : "border-gray-200 bg-gray-50/60 hover:border-blue-300"
+                            ? "border-[#004aad] bg-blue-50/70"
+                            : isDisabled
+                              ? "border-gray-200 bg-gray-50 opacity-50 cursor-not-allowed"
+                              : "border-gray-200 bg-gray-50/60 hover:border-blue-300"
                             }`}
                         >
                           <div className="flex items-center gap-3">
                             <div
                               className={`w-9 h-9 rounded-full flex items-center justify-center ${isSelected
-                                  ? "bg-[#004aad]/15 text-[#004aad]"
-                                  : "bg-white text-gray-600 border border-gray-200"
+                                ? "bg-[#004aad]/15 text-[#004aad]"
+                                : "bg-white text-gray-600 border border-gray-200"
                                 }`}
                             >
                               <IconComp className="w-4 h-4" />
@@ -1110,8 +1110,8 @@ export const BusinessNavbar: React.FC = () => {
                           </div>
                           <div
                             className={`w-6 h-6 rounded-full flex items-center justify-center border ${isSelected
-                                ? "border-[#004aad] bg-[#004aad] text-white"
-                                : "border-gray-300 text-gray-400"
+                              ? "border-[#004aad] bg-[#004aad] text-white"
+                              : "border-gray-300 text-gray-400"
                               }`}
                           >
                             {isSelected ? (
