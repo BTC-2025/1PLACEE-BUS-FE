@@ -15,6 +15,8 @@ import {
   ChevronDown,
   X,
   CheckCircle2,
+  Search,
+  Navigation,
 } from "lucide-react";
 
 interface B2BProductCard {
@@ -151,39 +153,190 @@ const EXPLORE_CHIPS = [
 
 function ProductsContent() {
   const searchParams = useSearchParams();
-  const catParam = searchParams.get("cat") || "all";
+  const catParam =
+    searchParams.get("cat") ||
+    searchParams.get("q") ||
+    searchParams.get("category") ||
+    searchParams.get("product") ||
+    "all";
   const readableTitle = catParam
     .replace(/-/g, " ")
     .replace(/\b\w/g, (c) => c.toUpperCase());
 
   const [selectedBusinessType, setSelectedBusinessType] = useState<string>("ALL");
+  const [selectedCity, setSelectedCity] = useState<string>("All India");
+  const [citySearch, setCitySearch] = useState<string>("");
   const [revealedMobiles, setRevealedMobiles] = useState<Record<string, boolean>>({});
   const [inquiryProduct, setInquiryProduct] = useState<B2BProductCard | null>(null);
   const [inquiryQty, setInquiryQty] = useState("10");
   const [inquirySent, setInquirySent] = useState(false);
 
-  const relatedCategories = RELATED_BY_CAT[catParam] || RELATED_BY_CAT.default;
+  const relatedCategories = useMemo(() => {
+    if (RELATED_BY_CAT[catParam]) return RELATED_BY_CAT[catParam];
+    return [
+      `${readableTitle}`,
+      `Organic ${readableTitle}`,
+      `Wholesale ${readableTitle}`,
+      `Export Grade ${readableTitle}`,
+      `${readableTitle} Suppliers`,
+    ];
+  }, [catParam, readableTitle]);
 
   const filteredProducts = useMemo(() => {
-    const byCat = B2B_CATALOG.filter((p) =>
-      catParam === "all" ? true : p.cat === catParam || p.cat === "all"
+    const exact = B2B_CATALOG.filter((p) =>
+      catParam === "all" ? true : p.cat === catParam
     );
-    if (selectedBusinessType === "ALL") return byCat;
-    return byCat.filter((p) => p.seller.businessType === selectedBusinessType);
-  }, [catParam, selectedBusinessType]);
+    const baseList: B2BProductCard[] =
+      exact.length > 0
+        ? exact
+        : [
+            {
+              id: `dyn-${catParam}-1`,
+              cat: catParam,
+              title: `${readableTitle} - Premium Export Quality, Bulk Pack`,
+              price: "Get Price Quote",
+              unit: "",
+              badge: "GLOBAL SELLER",
+              image: `https://placehold.co/240x240/fff7ed/ea580c?text=${encodeURIComponent(readableTitle)}`,
+              specs: [
+                { label: "Grade / Type", value: "Commercial & Export Grade" },
+                { label: "Feature", value: "ISO Certified, Tested, High Durability" },
+                { label: "Country of Origin", value: "India" },
+                { label: "Packaging", value: "Standard Bulk / Custom" },
+                { label: "Supply Ability", value: "10,000+ Units / Month" },
+              ],
+              seller: {
+                name: "Abir Export LLP",
+                location: "Mukund Nagar, Pune",
+                years: 4,
+                rating: 4.4,
+                reviews: 30,
+                businessType: "Exporter",
+              },
+              miniVariants: [
+                { name: `Standard ${readableTitle}`, price: "Get Quote" },
+                { name: `Bulk ${readableTitle}`, price: "Get Quote" },
+              ],
+            },
+            {
+              id: `dyn-${catParam}-2`,
+              cat: catParam,
+              title: `Organic / Industrial ${readableTitle} - Direct Manufacturer`,
+              price: "₹ 22 - ₹ 250",
+              unit: "/ unit",
+              badge: "STAR SELLER",
+              image: `https://placehold.co/240x240/eff6ff/004aad?text=${encodeURIComponent(readableTitle)}`,
+              specs: [
+                { label: "MOQ", value: "500 Units" },
+                { label: "Quality", value: "100% Verified" },
+                { label: "Country of Origin", value: "India" },
+                { label: "Delivery", value: "Pan India & Global" },
+              ],
+              seller: {
+                name: "Agro & Industrial Direct",
+                location: "Nashik, Maharashtra",
+                years: 6,
+                rating: 4.7,
+                reviews: 54,
+                businessType: "Manufacturer",
+              },
+              miniVariants: [
+                { name: `Wholesale ${readableTitle}`, price: "₹ 22 / unit" },
+                { name: `Custom ${readableTitle}`, price: "₹ 250 / unit" },
+              ],
+            },
+            {
+              id: `dyn-${catParam}-3`,
+              cat: catParam,
+              title: `Wholesale ${readableTitle} - Ready Stock Fast Dispatch`,
+              price: "₹ 180 - ₹ 490",
+              unit: "/ pack",
+              image: `https://placehold.co/240x240/f0fdf4/15803d?text=${encodeURIComponent(readableTitle)}`,
+              specs: [
+                { label: "MOQ", value: "100 Packs" },
+                { label: "Dispatch", value: "24-48 Hours" },
+                { label: "Country of Origin", value: "India" },
+              ],
+              seller: {
+                name: "Chennai Trade & Supply Co.",
+                location: "Guindy, Chennai",
+                years: 9,
+                rating: 4.6,
+                reviews: 82,
+                businessType: "Wholesaler",
+              },
+              miniVariants: [
+                { name: `Sample Pack`, price: "₹ 180 / pack" },
+              ],
+            },
+          ];
+
+    return baseList.filter((p) => {
+      const matchBt =
+        selectedBusinessType === "ALL" || p.seller.businessType === selectedBusinessType;
+      const cityFilter = citySearch.trim() || (selectedCity !== "All India" ? selectedCity : "");
+      const matchCity =
+        !cityFilter || p.seller.location.toLowerCase().includes(cityFilter.toLowerCase());
+      return matchBt && matchCity;
+    });
+  }, [catParam, readableTitle, selectedBusinessType, selectedCity, citySearch]);
 
   return (
     <main className="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 py-5">
-      {/* Breadcrumb / Heading */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="text-[11px] text-slate-500">
-            1PLACEE Business &gt; Categories &gt;{" "}
-            <span className="font-bold text-slate-800">{readableTitle}</span>
-          </p>
-          <h1 className="text-lg sm:text-xl font-black text-slate-900 mt-0.5">
-            {catParam === "all" ? "All B2B Products & Suppliers" : readableTitle}
+      {/* Breadcrumb / Heading (Image 2 style) */}
+      <div className="mb-3 space-y-2.5">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <h1 className="text-lg sm:text-xl font-black text-slate-900">
+            Showing results for <span className="italic text-[#004aad]">{catParam === "all" ? "All Products" : readableTitle}</span>
           </h1>
+          <span className="text-xs text-slate-500">
+            ( {filteredProducts.length} Products / Services Available )
+          </span>
+        </div>
+
+        {/* Filter by City Bar */}
+        <div className="bg-white rounded-xl border border-slate-200 px-3 py-2 flex flex-wrap items-center gap-2.5">
+          <span className="text-xs font-bold text-slate-700 shrink-0">Filter by City</span>
+          <div className="relative flex items-center">
+            <input
+              type="text"
+              value={citySearch}
+              onChange={(e) => setCitySearch(e.target.value)}
+              placeholder="Search City"
+              className="pl-2.5 pr-7 py-1 rounded-lg border border-slate-200 text-xs w-36 focus:border-[#004aad] focus:outline-none"
+            />
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2 pointer-events-none" />
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedCity("Chennai");
+              setCitySearch("");
+            }}
+            className="text-xs font-bold text-[#004aad] hover:underline flex items-center gap-1 shrink-0 cursor-pointer"
+          >
+            <Navigation className="w-3.5 h-3.5" />
+            <span>Near Me</span>
+          </button>
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            {["All India", "Delhi", "Chennai", "Pune", "Anantapur", "Pudukkottai", "Mumbai", "Hyderabad", "Bengaluru"].map((city) => (
+              <button
+                key={city}
+                type="button"
+                onClick={() => {
+                  setSelectedCity(city);
+                  setCitySearch("");
+                }}
+                className={`px-2.5 py-1 text-xs font-semibold whitespace-nowrap border-b-2 transition cursor-pointer ${
+                  selectedCity === city && !citySearch
+                    ? "border-[#004aad] text-[#004aad] font-bold"
+                    : "border-transparent text-slate-600 hover:text-[#004aad]"
+                }`}
+              >
+                {city}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

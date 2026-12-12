@@ -276,7 +276,7 @@ export const BusinessNavbar: React.FC = () => {
       {/* TIER 1: Main Top Navbar (64px height) */}
       {/* ========================================================================= */}
       <div
-        className="w-screen pl-3 sm:pl-3 pr-1 sm:pr-2 py-2 flex items-center justify-between h-[64px] sm:h-[64px] border-b relative z-30"
+        className="w-screen pl-3 sm:pl-3 pr-1 sm:pr-2 py-2 flex items-center justify-between h-16 sm:h-16 border-b relative z-30"
         style={{
           height: "64px",
           backgroundColor: "#004aad",
@@ -288,12 +288,12 @@ export const BusinessNavbar: React.FC = () => {
         <div className="flex items-center gap-3.5 sm:gap-4 shrink-0 z-30">
           <Link
             href="/"
-            className="flex items-center  transition select-none py-0.5 h-[50px] overflow-hidden"
+            className="flex items-center  transition select-none py-0.5 h-12.5 overflow-hidden"
           >
             <img
               src="/logo.png?v=2"
               alt="1Placee-bus"
-              className="px-1 py-1 h-10 sm:h-11 w-[115px] bg-white rounded-3xl  object-contain drop-shadow-xs"
+              className="px-1 py-1 h-10 sm:h-11 w-28.75 bg-white rounded-3xl  object-contain drop-shadow-xs"
             />
           </Link>
 
@@ -306,9 +306,9 @@ export const BusinessNavbar: React.FC = () => {
               style={{ height: "33.6px" }}
               className={`topnav-glass-btn group flex items-center gap-2 px-3 py-1 rounded-full border shadow-sm cursor-pointer select-none ${isLocationOpen ? "is-active" : ""}`}
             >
-              <MapPin className="w-5 h-5 text-white stroke-[2] shrink-0" />
+              <MapPin className="w-5 h-5 text-white stroke-2 shrink-0" />
               <div className="flex flex-col text-left leading-tight">
-                <span className="font-bold text-sm sm:text-[15px] text-white truncate max-w-[130px]">
+                <span className="font-bold text-sm sm:text-[15px] text-white truncate max-w-32.5">
                   {selectedLocation}
                 </span>
               </div>
@@ -480,7 +480,7 @@ export const BusinessNavbar: React.FC = () => {
             style={{ height: "33.6px" }}
             className={`topnav-glass-btn flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full border shadow-sm cursor-pointer select-none text-white ${pathname.startsWith("/sell") ? "is-active" : ""}`}
           >
-            <Store className="w-5 h-5 text-white stroke-[2] shrink-0" />
+            <Store className="w-5 h-5 text-white stroke-2 shrink-0" />
             <span className="font-bold text-sm sm:text-[15px] text-white leading-tight">
               Sell
             </span>
@@ -497,7 +497,7 @@ export const BusinessNavbar: React.FC = () => {
               className={`topnav-glass-btn rounded-full flex items-center justify-center border shadow-sm cursor-pointer relative ${isNotifOpen ? "is-active" : ""
                 }`}
             >
-              <Bell className="w-5 h-5 text-white stroke-[2] transition-colors" />
+              <Bell className="w-5 h-5 text-white stroke-2 transition-colors" />
               {unreadNotifCount > 0 && (
                 <span
                   suppressHydrationWarning
@@ -624,7 +624,7 @@ export const BusinessNavbar: React.FC = () => {
             style={{ height: "33.6px", width: "33.6px" }}
             className={`topnav-glass-btn rounded-full flex items-center justify-center border shadow-sm cursor-pointer relative ${pathname.startsWith("/wishlist") ? "is-active" : ""}`}
           >
-            <Heart className="w-5 h-5 text-white stroke-[2] fill-transparent" />
+            <Heart className="w-5 h-5 text-white stroke-2 fill-transparent" />
             <span
               suppressHydrationWarning
               style={{
@@ -700,7 +700,7 @@ export const BusinessNavbar: React.FC = () => {
                   <User className="w-3.5 h-3.5 text-white stroke-[2.2]" />
                 </span>
                 <div className="flex flex-col text-left leading-tight  sm:flex">
-                  <span className="font-bold text-sm sm:text-[15px] text-white max-w-[85px]">
+                  <span className="font-bold text-sm sm:text-[15px] text-white max-w-21.25">
                     Vinothkumar
                   </span>
                 </div>
@@ -839,7 +839,7 @@ export const BusinessNavbar: React.FC = () => {
           height: "48px",
           backgroundColor: "#f0f0fbff"
         }}
-        className="bg-white pl-4 sm:pl-4 pr-4 sm:pr-4 py-1 flex items-center justify-between gap-3 text-[13px] h-[48px] border-b border-gray-200/80 shadow-2xs relative z-10 select-none"
+        className="bg-white pl-4 sm:pl-4 pr-4 sm:pr-4 py-1 flex items-center justify-between gap-3 text-[13px] h-12 border-b border-gray-200/80 shadow-2xs relative z-10 select-none"
       >
         {/* Left Side: Categories Button & Expandable Search Bar */}
         {!isHomeActive ? (
@@ -901,13 +901,13 @@ export const BusinessNavbar: React.FC = () => {
                         onClick={() => setIsSearchTypeOpen(!isSearchTypeOpen)}
                         className="flex items-center gap-1.5 pl-3 pr-2.5 py-1 text-slate-800 hover:text-[#004aad] text-[13px] font-bold transition select-none cursor-pointer h-full"
                       >
-                        <span className="truncate max-w-[75px]">{searchType}</span>
+                        <span className="truncate max-w-18.75">{searchType}</span>
                         <ChevronDown className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${isSearchTypeOpen ? "rotate-180 text-[#004aad]" : ""}`} />
                       </button>
 
                       {/* Dropdown Menu */}
                       {isSearchTypeOpen && (
-                        <div className="absolute top-[48px] left-0 w-[170px] border border-[#004aad] bg-white rounded-2xl shadow-2xl border-slate-200/90 py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                        <div className="absolute top-12 left-0 w-42.5 border bg-white rounded-2xl shadow-2xl border-slate-200/90 py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
 
                           <button
                             type="button"
@@ -946,7 +946,7 @@ export const BusinessNavbar: React.FC = () => {
                     </div>
 
                     {/* Vertical Divider Line */}
-                    <div className="w-[1px] h-5 bg-slate-200 shrink-0" />
+                    <div className="w-px h-5 bg-slate-200 shrink-0" />
 
                     {/* Main Search Input */}
                     <input
@@ -965,7 +965,7 @@ export const BusinessNavbar: React.FC = () => {
                       title="Search by voice"
                       className="p-1.5 mr-1 text-slate-400 hover:text-[#1559ac] transition shrink-0 cursor-pointer"
                     >
-                      <Mic className="w-4 h-4 stroke-[2]" />
+                      <Mic className="w-4 h-4 stroke-2" />
                     </button>
 
                     {/* Right Search Button */}
@@ -1037,7 +1037,7 @@ export const BusinessNavbar: React.FC = () => {
 
             {/* Manage Shortcuts Modal */}
             {isShortcutModalOpen && (
-              <div className="fixed inset-0 z-[100] bg-black/40 flex items-center justify-center p-4">
+              <div className="fixed inset-0 z-100 bg-black/40 flex items-center justify-center p-4">
                 <div className="bg-white rounded-2xl shadow-xl border border-gray-200 w-full max-w-md overflow-hidden">
                   <div className="px-5 pt-4 pb-3 border-b border-gray-100 flex items-start justify-between">
                     <div>

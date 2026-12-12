@@ -142,10 +142,10 @@ export const HeroBannerWithRoundCategories: React.FC = () => {
               <Link
                 key={cat.id}
                 href={cat.href}
-                className="flex flex-col items-center text-center group cursor-pointer shrink-0 w-[88px] sm:w-[98px]"
+                className="flex flex-col items-center text-center group cursor-pointer shrink-0 w-22 sm:w-24.5"
               >
                 {/* Circular Avatar Container */}
-                <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-gray-100 p-2.5 shadow-sm border border-gray-200 flex items-center justify-center group-hover:scale-105 group-hover:shadow-md transition-all duration-300 relative">
+                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-gray-100 p-2.5 shadow-sm border border-gray-200 flex items-center justify-center group-hover:scale-105 group-hover:shadow-md transition-all duration-300 relative">
                   <img loading="lazy" decoding="async"
                     src={cat.image}
                     alt={cat.name}

@@ -157,7 +157,7 @@ export const FindSuppliersByRegionSection: React.FC = () => {
   return (
     <section className="w-full mt-7 select-none">
       <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
-        
+
         {/* Header Title with Orange Indicator Line matching Reference Image */}
         <div className="mb-6">
           <h3 className="font-black text-slate-900 text-lg sm:text-xl tracking-tight">
@@ -174,12 +174,15 @@ export const FindSuppliersByRegionSection: React.FC = () => {
             return (
               <Link
                 key={region.id}
-                href={region.href}
-                className={`group flex flex-col items-center justify-between py-5 px-3 rounded-2xl border transition-all duration-300 min-h-[148px] text-center cursor-pointer relative ${
+                href={
                   isMore
+                    ? "/b2b/directory"
+                    : `/b2b/directory/${region.id}?name=${encodeURIComponent(region.name)}`
+                }
+                className={`group flex flex-col items-center justify-between py-5 px-3 rounded-2xl border transition-all duration-300 min-h-[148px] text-center cursor-pointer relative ${isMore
                     ? "bg-[#eff6ff]/70 border-dashed border-[#60a5fa] hover:bg-[#dbeafe] hover:border-[#2563eb] shadow-xs"
                     : "bg-white border-slate-200/90 hover:border-[#2563eb] hover:shadow-md"
-                }`}
+                  }`}
               >
                 {/* City Monument Icon */}
                 <div className="flex-1 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
@@ -189,11 +192,10 @@ export const FindSuppliersByRegionSection: React.FC = () => {
                 {/* City Name */}
                 <div className="mt-3">
                   <span
-                    className={`text-[13px] font-bold tracking-tight block ${
-                      isMore
+                    className={`text-[13px] font-bold tracking-tight block ${isMore
                         ? "text-[#1d4ed8] group-hover:text-[#1e40af]"
                         : "text-slate-800 group-hover:text-[#2563eb]"
-                    }`}
+                      }`}
                   >
                     {region.name}
                   </span>

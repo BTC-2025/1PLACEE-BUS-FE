@@ -33,11 +33,11 @@ export const BabyGearTravelSection: React.FC = () => {
 
       {/* Main Container with 2 parts: Left Feature Poster + Right Slide Carousel with Navigation */}
       <div className="w-full flex flex-col lg:flex-row gap-3 sm:gap-4 items-stretch">
-        
+
         {/* 1. Left Feature Banner: Baby Gear Stroller & Travel Bag Showcase */}
         <Link
           href="/categories"
-          className="lg:w-[230px] xl:w-[250px] shrink-0 rounded-2xl overflow-hidden group shadow-xs hover:shadow-md transition-all duration-300 border border-orange-100 bg-[#fbf5ed] flex items-center justify-center cursor-pointer min-h-[220px] lg:min-h-full"
+          className="lg:w-57.5 xl:w-62.5 shrink-0 rounded-2xl overflow-hidden group shadow-xs hover:shadow-md transition-all duration-300 border border-orange-100 bg-[#fbf5ed] flex items-center justify-center cursor-pointer min-h-55 lg:min-h-full"
         >
           <img loading="lazy" decoding="async"
             src="/banners/babygear-poster.png"
@@ -48,7 +48,7 @@ export const BabyGearTravelSection: React.FC = () => {
 
         {/* 2. Right Products Carousel with Soft Lilac Background & Left/Right Arrows */}
         <div className="flex-1 rounded-2xl bg-[#eeecfb] p-2.5 sm:p-3 relative flex items-center min-w-0 border border-[#e2e0f8]">
-          
+
           {/* Left Arrow Button */}
           <button
             onClick={() => scroll("left")}
@@ -67,7 +67,7 @@ export const BabyGearTravelSection: React.FC = () => {
               <Link
                 key={product.id}
                 href={product.href}
-                className="w-[165px] sm:w-[178px] shrink-0 bg-white rounded-xl p-2.5 flex flex-col justify-between group shadow-xs hover:shadow-md transition-all duration-200 relative border border-gray-100 cursor-pointer overflow-hidden"
+                className="w-41.25 sm:w-44.5 shrink-0 bg-white rounded-xl p-2.5 flex flex-col justify-between group shadow-xs hover:shadow-md transition-all duration-200 relative border border-gray-100 cursor-pointer overflow-hidden"
               >
                 {/* Top Right Heart Wishlist Icon */}
                 <button
@@ -83,7 +83,7 @@ export const BabyGearTravelSection: React.FC = () => {
                 </button>
 
                 {/* Product Image Area - Compact Height */}
-                <div className="w-full h-[95px] sm:h-[105px] flex items-center justify-center p-1 mb-1.5 bg-transparent">
+                <div className="w-full h-23.75 sm:h-26.25 flex items-center justify-center p-1 mb-1.5 bg-transparent">
                   <img loading="lazy" decoding="async"
                     src={product.image}
                     alt={product.name}
@@ -103,11 +103,11 @@ export const BabyGearTravelSection: React.FC = () => {
                     )}
                   </div>
                 ) : (
-                  <div className="h-[15px]" />
+                  <div className="h-3.75" />
                 )}
 
                 {/* Product Title */}
-                <h3 className="text-[11.5px] font-semibold text-gray-800 line-clamp-2 min-h-[28px] group-hover:text-[#1559ac] transition-colors leading-snug">
+                <h3 className="text-[11.5px] font-semibold text-gray-800 line-clamp-2 min-h-7 group-hover:text-[#1559ac] transition-colors leading-snug">
                   {product.name}
                 </h3>
 

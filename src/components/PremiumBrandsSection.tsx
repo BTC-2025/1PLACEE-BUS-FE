@@ -22,7 +22,7 @@ export const PremiumBrandsSection: React.FC = () => {
           {PREMIUM_BRANDS_LIST.map((brand) => (
             <Link
               key={brand.id}
-              href={brand.href}
+              href={`/b2b/brand/${brand.id}?name=${encodeURIComponent(brand.name)}`}
               className="bg-white rounded-2xl border border-slate-200/90 hover:border-blue-400 p-3.5 flex items-center justify-center transition-all duration-300 hover:shadow-md group cursor-pointer h-[105px] sm:h-[115px] relative"
             >
               <img
