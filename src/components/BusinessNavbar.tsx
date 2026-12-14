@@ -276,7 +276,7 @@ export const BusinessNavbar: React.FC = () => {
       {/* TIER 1: Main Top Navbar (64px height) */}
       {/* ========================================================================= */}
       <div
-        className="w-screen pl-3 sm:pl-3 pr-1 sm:pr-2 py-2 flex items-center justify-between h-16 sm:h-16 border-b relative z-30"
+        className="w-full max-lg:flex-wrap max-lg:h-auto max-lg:gap-y-1 pl-3 sm:pl-3 pr-1 sm:pr-2 py-2 flex items-center justify-between h-16 sm:h-16 border-b relative z-30"
         style={{
           height: "64px",
           backgroundColor: "#004aad",
@@ -285,7 +285,7 @@ export const BusinessNavbar: React.FC = () => {
         }}
       >
         {/* Left Group: 1PLACEE Logo + Location Pill with Name */}
-        <div className="flex items-center gap-3.5 sm:gap-4 shrink-0 z-30">
+        <div className="flex items-center gap-1 sm:gap-4 max-lg:w-full max-lg:justify-between lg:shrink-0 z-30">
           <Link
             href="/"
             className="flex items-center  transition select-none py-0.5 h-12.5 overflow-hidden"
@@ -471,7 +471,7 @@ export const BusinessNavbar: React.FC = () => {
         </div>
 
         {/* Right Group: Sell Store Pill + Bell Notification + Wishlist + Cart + Profile + Bittool */}
-        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 z-20">
+        <div className="flex items-center gap-1 sm:gap-1.5 max-lg:w-full max-lg:justify-between lg:shrink-0 z-20">
           {/* 1. Sell Button */}
           <Link
             href="/sell"
@@ -700,7 +700,7 @@ export const BusinessNavbar: React.FC = () => {
                   <User className="w-3.5 h-3.5 text-white stroke-[2.2]" />
                 </span>
                 <div className="flex flex-col text-left leading-tight  sm:flex">
-                  <span className="font-bold text-sm sm:text-[15px] text-white max-w-21.25">
+                  <span className="font-bold text-sm sm:text-[15px] text-white max-w-21.25 max-lg:hidden">
                     Vinothkumar
                   </span>
                 </div>

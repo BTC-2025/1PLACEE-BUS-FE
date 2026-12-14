@@ -1,7 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { B2CPublishReview } from "@/components/B2CPublishReview";
+import { ProductPresentationFields, type ProductPresentation } from "@/components/ProductPresentationFields";
+import { isSupportedProductVideo } from "@/lib/productVideo";
+import { API_BASE_URL } from "@/lib/apiClient";
 import { BusinessNavbar } from "@/components/BusinessNavbar";
 import { BusinessFooter } from "@/components/BusinessFooter";
 import { AuthGuardGate } from "@/components/AuthGuardGate";
@@ -34,6 +38,18 @@ import {
   Boxes,
   Zap,
 } from "lucide-react";
+
+const B2C_IMAGE_SLOTS = [
+  { key: "b2c_main", lbl: "MAIN Image", isMain: true },
+  { key: "b2c_2", lbl: "Side View", isMain: false },
+  { key: "b2c_3", lbl: "Dimensions", isMain: false },
+  { key: "b2c_4", lbl: "In-Use / Lifestyle", isMain: false },
+  { key: "b2c_5", lbl: "Close-Up Detail", isMain: false },
+  { key: "b2c_6", lbl: "Box & Contents", isMain: false },
+] as const;
+const emptyPresentation: ProductPresentation = {
+  buyerSummary: "", questions: [], warranty: "", compatibility: "", videoUrl: "", boxContents: "", manufacturer: "", origin: "", care: "", specifications: [], features: [],
+};
 
 export default function SellListingPortalPage() {
   // Verified Business Merchant Header Info
@@ -106,12 +122,10 @@ export default function SellListingPortalPage() {
   // B2C specific states (1PLACEE B2C format)
   const [b2cRetailMrp, setB2cRetailMrp] = useState("4499");
   const [b2c1PlaceePrice, setB2c1PlaceePrice] = useState("3299"); // 1PLACEE Original Price (Retail Consumer)
-  // 1PLACEE Business B2C GST-claim price calculation:
-  // Consumer pays Rs. 3299. For registered business on 1PLACEE-BUS, ex-tax price = 3299 / 1.18 = 2795.76 (Save 503.24 GST ITC)
-  const b2cTaxInclusive = parseFloat(b2c1PlaceePrice) || 3299;
-  const gstPercentage = parseFloat(gstRate) || 18;
+  const b2cTaxInclusive = Number(b2c1PlaceePrice);
+  const gstPercentage = Number(gstRate);
   const b2cExGstPrice = Math.round((b2cTaxInclusive / (1 + gstPercentage / 100)) * 100) / 100;
-  const b2cGstSavings = Math.round((b2cTaxInclusive - b2cExGstPrice) * 100) / 100;
+  const b2cTaxAmount = Math.round((b2cTaxInclusive - b2cExGstPrice) * 100) / 100;
 
   const [externalProductId, setExternalProductId] = useState("8904321987654");
   const [externalIdType, setExternalIdType] = useState("EAN");
@@ -154,18 +168,21 @@ export default function SellListingPortalPage() {
 
   // Uploaded Images & Video State
   const [uploadedImages, setUploadedImages] = useState<Record<string, string>>({});
+  const imageFiles = useRef<Record<string, File>>({});
   const [uploadedVideo, setUploadedVideo] = useState<{ name: string; url: string } | null>(null);
 
   const handleImageUpload = (slotKey: string, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const url = URL.createObjectURL(file);
+    imageFiles.current[slotKey] = file;
     setUploadedImages((prev) => ({ ...prev, [slotKey]: url }));
   };
 
   const handleRemoveImage = (slotKey: string, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    delete imageFiles.current[slotKey];
     setUploadedImages((prev) => {
       const next = { ...prev };
       delete next[slotKey];
@@ -184,9 +201,92 @@ export default function SellListingPortalPage() {
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
 
   // Handle submit
-  const handlePublishListing = (e: React.FormEvent) => {
+  const [presentation, setPresentation] = useState<ProductPresentation>(emptyPresentation);
+  const [publishError, setPublishError] = useState("");
+  const [family, setFamily] = useState("");
+  const [colour, setColour] = useState("");
+  const [publishing, setPublishing] = useState(false);
+  const [publishedId, setPublishedId] = useState("");
+  const requestId = useRef("");
+
+  const galleryImages = B2C_IMAGE_SLOTS.flatMap(({ key }) => uploadedImages[key] ? [uploadedImages[key]] : []);
+  const validPrice = /^\d+(\.\d{1,2})?$/.test(b2c1PlaceePrice.trim()) && b2cTaxInclusive > 0 && b2cTaxInclusive <= 10000000;
+  const validGst = /^\d+(\.\d{1,2})?$/.test(gstRate.trim()) && gstPercentage >= 0 && gstPercentage <= 100;
+  const validMrp = !b2cRetailMrp.trim() || (/^\d+(\.\d{1,2})?$/.test(b2cRetailMrp.trim()) && Number(b2cRetailMrp) >= b2cTaxInclusive);
+  const hasVideo = Boolean(presentation.videoUrl.trim());
+  const validVideo = !hasVideo || isSupportedProductVideo(presentation.videoUrl);
+  const publishChecks = [
+    { label: "Product title and category", step: 1, ready: Boolean(productTitle.trim() && category.trim()) },
+    { label: "Product description", step: 2, ready: Boolean(productDescription.trim()) },
+    { label: "At least one product image", step: 2, ready: galleryImages.length > 0 },
+    { label: "Price, MRP and GST", step: 4, ready: validPrice && validMrp && validGst },
+    { label: "HSN code", step: 1, ready: /^\d{4,8}$/.test(hsnCode.trim()) },
+    ...(hasVideo ? [{ label: "Product video URL", step: 2, ready: validVideo }] : []),
+    { label: "SKU and inventory", step: 5, ready: Boolean(sku.trim()) && /^\d+$/.test(inventoryStock.trim()) && Number(inventoryStock) <= 1000000 },
+  ];
+
+  const handlePublishListing = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
+    if (currentStep !== 5 || publishing) return;
+    if (activeChannel !== "B2C") {
+      setPublishError("Live publishing is currently available for B2C.");
+      return;
+    }
+    const imageSlots = B2C_IMAGE_SLOTS.filter(({ key }) => imageFiles.current[key]);
+    const images = imageSlots.map(({ key }) => imageFiles.current[key]);
+    if (!images.length || images.some((file) => file.size > 2 * 1024 * 1024)) {
+      setPublishError("Add at least one image. Each image must be 2 MB or smaller.");
+      return;
+    }
+    if (publishChecks.some((check) => !check.ready)) {
+      setPublishError("Complete the items marked in the publish review below.");
+      return;
+    }
+    if (presentation.specifications.some(({ label, value }) => Boolean(label.trim()) !== Boolean(value.trim())) || presentation.features.some(({ title, description }) => Boolean(title.trim()) !== Boolean(description.trim()))) {
+      setPublishError("Complete both fields in each specification and feature panel in Step 2.");
+      return;
+    }
+    if (presentation.questions.some(({ question, answer }) => Boolean(question.trim()) !== Boolean(answer.trim()))) {
+      setPublishError("Complete both fields for each buyer question in Photos & description.");
+      return;
+    }
+    if (Boolean(family.trim()) !== Boolean(colour.trim()) || (family.trim() && !brandName.trim())) {
+      setPublishError("Colour variants require a brand, product group and colour in Steps 1 and 2.");
+      return;
+    }
+    requestId.current ||= crypto.randomUUID();
+    const form = new FormData();
+    const fields = {
+      title: productTitle, category, description: productDescription, sku, hsn: hsnCode.trim(),
+      requestId: requestId.current, stock: inventoryStock, brand: brandName.trim(), model: modelNumber.trim(),
+      specifications: JSON.stringify({
+        family: family.trim(), colour: colour.trim(),
+        keywords: productKeywords, retailMrp: b2cRetailMrp, externalProductId, externalIdType,
+        bulletPoints, dimensions, presentation: {
+          ...presentation,
+          questions: presentation.questions.filter(({ question }) => question.trim()),
+          specifications: presentation.specifications.filter(({ label }) => label.trim()),
+          features: presentation.features.filter(({ title }) => title.trim()).map(({ title, description, imageSlot }) => ({ title, description, imageIndex: imageSlots.findIndex(({ key }) => key === imageSlot) })),
+        }, variations: hasVariations ? { type: variationType, entries: variantsList } : null,
+      }),
+      inclusivePaise: String(Math.round(Number(b2c1PlaceePrice) * 100)),
+      gstBasisPoints: String(Math.round(Number(gstRate) * 100)),
+    };
+    Object.entries(fields).forEach(([key, value]) => form.append(key, value));
+    images.forEach((file) => form.append("images", file));
+    setPublishing(true);
+    setPublishError("");
+    try {
+      const response = await fetch(API_BASE_URL + "/catalog/b2c", { method: "POST", body: form });
+      const result = await response.json();
+      if (!response.ok) throw new Error(Array.isArray(result.message) ? result.message.join(" ") : result.message || "Publishing failed.");
+      setPublishedId(result.id);
+      setIsSubmitted(true);
+    } catch (error) {
+      setPublishError(error instanceof Error ? error.message : "Publishing failed.");
+    } finally {
+      setPublishing(false);
+    }
   };
 
   return (
@@ -258,6 +358,8 @@ export default function SellListingPortalPage() {
               <button
                 type="button"
                 onClick={() => {
+                  if (publishing || isSubmitted) return;
+                  setPublishError("");
                   setActiveChannel("B2B");
                   setCurrentStep(1);
                 }}
@@ -284,6 +386,8 @@ export default function SellListingPortalPage() {
               <button
                 type="button"
                 onClick={() => {
+                  if (publishing || isSubmitted) return;
+                  setPublishError("");
                   setActiveChannel("B2C");
                   setCurrentStep(1);
                 }}
@@ -301,7 +405,7 @@ export default function SellListingPortalPage() {
                 <div className="text-left leading-tight">
                   <span className="block text-[13px]">B2C Single Unit Retail</span>
                   <span className="block text-[10px] font-normal opacity-80">
-                    1PLACEE Retail + GST Input Benefit
+                    1PLACEE Retail + Business B2C
                   </span>
                 </div>
               </button>
@@ -326,7 +430,7 @@ export default function SellListingPortalPage() {
                 Product Published Successfully!
               </h2>
               <p className="text-slate-600 text-sm mt-2 leading-relaxed">
-                Your listing <strong>"{productTitle}"</strong> has been compiled with all verified attributes and published under{" "}
+                Your listing <strong>"{productTitle}"</strong> is live in{" "}
                 <span className="font-bold text-[#004aad]">
                   {activeChannel === "B2B" ? "1PLACEE B2B Wholesale Format" : "1PLACEE B2C Dual-Marketplace Format"}
                 </span>.
@@ -368,32 +472,50 @@ export default function SellListingPortalPage() {
                   </div>
                   <div className="flex justify-between py-1 text-emerald-700 font-bold bg-emerald-50 px-2 rounded-lg">
                     <span>1PLACEE-BUSINESS Net Price (After ITC):</span>
-                    <span>₹{b2cExGstPrice} (Save ₹{b2cGstSavings} GST)</span>
+                    <span>₹{b2cExGstPrice} (Save ₹{b2cTaxAmount} GST)</span>
                   </div>
                 </>
               )}
             </div>
 
             <div className="flex flex-wrap justify-center gap-3 pt-4">
-              <button
-                type="button"
-                onClick={() => setIsSubmitted(false)}
-                className="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition cursor-pointer"
-              >
-                Edit Listing
+              <button type="button" onClick={() => {
+                requestId.current = "";
+                imageFiles.current = {};
+                Object.values(uploadedImages).forEach((url) => URL.revokeObjectURL(url));
+                setUploadedImages({});
+                setPresentation(emptyPresentation);
+                setIsSubmitted(false);
+                setCurrentStep(1);
+              }} className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-800">
+                Start another listing
               </button>
-              <Link
-                href={activeChannel === "B2B" ? "/b2b" : "/products"}
-                className="px-7 py-3 rounded-xl bg-[#004aad] hover:bg-[#0a0b6e] border border-slate-300 text-grey-700 font-black text-xs transition shadow-md cursor-pointer flex items-center gap-2"
-              >
-                <span>View on Live Store</span>
-                <ArrowRight className="w-4 h-4" />
+              <Link href={"/b2c-gst#listing-" + publishedId} className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white">
+                View on 1PLACEE Business
               </Link>
+              <a href={(process.env.NEXT_PUBLIC_RETAIL_URL || "http://localhost:3003") + "/#listing-" + publishedId} className="rounded-xl border px-5 py-3 text-sm font-bold text-slate-800">
+                View on 1PLACEE Retail
+              </a>
             </div>
           </div>
         ) : (
           /* Multi-Step Listing Workflow */
           <div className="space-y-6">
+            {activeChannel === "B2C" && (
+              <section aria-label="B2C listing workspace" className="rounded-3xl bg-[#12343b] px-5 py-6 text-white sm:px-8">
+                <div className="flex flex-wrap items-end justify-between gap-5">
+                  <div>
+                    <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Create a B2C listing</h1>
+                    <p className="mt-2 max-w-xl text-sm leading-6 text-teal-100">Build one detail page for 1PLACEE Retail and Business B2C. Move through identity, content, dimensions, pricing, and publish review.</p>
+                  </div>
+                  <dl className="flex flex-wrap gap-x-5 gap-y-3 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm">
+                    <div><dt className="text-teal-100">Listing step</dt><dd className="font-bold">{currentStep} of 5</dd></div>
+                    <div><dt className="text-teal-100">Product photos</dt><dd className="font-bold">{galleryImages.length} of 6</dd></div>
+                    <div><dt className="text-teal-100">Publish checks</dt><dd className="font-bold">{publishChecks.filter((check) => check.ready).length} of {publishChecks.length}</dd></div>
+                  </dl>
+                </div>
+              </section>
+            )}
             {/* Step Wizard Navigation Bar */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-3 sm:p-4">
               <div className="flex items-center justify-between overflow-x-auto no-scrollbar gap-2 sm:gap-4">
@@ -443,48 +565,23 @@ export default function SellListingPortalPage() {
                     </button>
                   ))
                 ) : (
-                  // B2C 5-Step 1PLACEE B2C flow
                   [
-                    { step: 1, title: "Product Identity", subtitle: "Title, Brand & EAN/UPC" },
-                    { step: 2, title: "Description & Bullets", subtitle: "A+ Content & Features" },
-                    { step: 3, title: "Attributes & Dimensions", subtitle: "Size, Weight & Tech Specs" },
-                    { step: 4, title: "Offers & GST Dual-Pricing", subtitle: "1PLACEE vs 1PLACEE-BUS" },
-                    { step: 5, title: "Fulfillment & Safety", subtitle: "Inventory & Dispatch" },
-                  ].map((s) => (
-                    <button
-                      key={s.step}
-                      type="button"
-                      onClick={() => setCurrentStep(s.step)}
-                      style={
-                        currentStep === s.step
-                          ? { backgroundColor: "#004aad", color: "#ffffff" }
-                          : currentStep > s.step
-                            ? { backgroundColor: "#eff6ff", color: "#004aad" }
-                            : { backgroundColor: "#f8fafc", color: "#475569" }
-                      }
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-left shrink-0 transition cursor-pointer border border-slate-200/80"
-                    >
-                      <span
-                        style={
-                          currentStep === s.step
-                            ? { backgroundColor: "#ffffff", color: "#004aad" }
-                            : currentStep > s.step
-                              ? { backgroundColor: "#004aad", color: "#ffffff" }
-                              : { backgroundColor: "#cbd5e1", color: "#1e293b" }
-                        }
-                        className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0"
-                      >
-                        {currentStep > s.step ? "✓" : s.step}
+                    { step: 1, title: "Product identity", subtitle: "Title, brand and category" },
+                    { step: 2, title: "Photos & description", subtitle: "Gallery, features and specs" },
+                    { step: 3, title: "Dimensions & variants", subtitle: "Size, weight and options" },
+                    { step: 4, title: "Pricing & GST", subtitle: "Retail and Business prices" },
+                    { step: 5, title: "Review & publish", subtitle: "Stock, dispatch and readiness" },
+                  ].map((step) => (
+                    <button key={step.step} type="button" aria-current={currentStep === step.step ? "step" : undefined}
+                      onClick={() => { setCurrentStep(step.step); setPublishError(""); }}
+                      className={"flex min-w-[168px] flex-1 items-start gap-2.5 rounded-xl border px-3 py-3 text-left transition " +
+                        (currentStep === step.step ? "border-[#155a60] bg-[#eaf5f3] text-[#12343b]" : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50")}>
+                      <span className={"grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-bold " +
+                        (currentStep === step.step ? "bg-[#155a60] text-white" : "bg-slate-100 text-slate-700")}>{step.step}</span>
+                      <span>
+                        <span className="block text-sm font-bold leading-5">{step.title}</span>
+                        <span className="mt-0.5 block text-xs leading-4 text-slate-600">{step.subtitle}</span>
                       </span>
-                      <div className="block">
-                        <span className="block text-xs font-bold leading-tight">{s.title}</span>
-                        <span
-                          style={currentStep === s.step ? { color: "#bfdbfe" } : { color: "#64748b" }}
-                          className="block text-[10px] mt-0.5 leading-none"
-                        >
-                          {s.subtitle}
-                        </span>
-                      </div>
                     </button>
                   ))
                 )}
@@ -493,6 +590,17 @@ export default function SellListingPortalPage() {
 
             {/* Dynamic Step Forms */}
             <form onSubmit={handlePublishListing} className="space-y-6">
+              {publishError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{publishError}</p>}
+              {currentStep === 5 && activeChannel === "B2C" && (
+                <B2CPublishReview title={productTitle} category={category} image={galleryImages[0]} imageCount={galleryImages.length}
+                  sku={sku} retailPrice={b2cTaxInclusive} businessPrice={b2cExGstPrice} stock={inventoryStock}
+                  summary={presentation.buyerSummary} specCount={presentation.specifications.filter(({ label, value }) => label.trim() && value.trim()).length}
+                  featureCount={presentation.features.filter(({ title, description }) => title.trim() && description.trim()).length}
+                  checks={publishChecks} invalidVideo={!validVideo} onRemoveVideo={() => {
+                    setPresentation((current) => ({ ...current, videoUrl: "" }));
+                    setPublishError("");
+                  }} onEdit={(step) => { setPublishError(""); setCurrentStep(step); }} />
+              )}
               {/* ========================================================================= */}
               {/* PIPELINE A: B2B 1PLACEE B2B-STYLE COMPREHENSIVE FORM                          */}
               {/* ========================================================================= */}
@@ -621,7 +729,7 @@ export default function SellListingPortalPage() {
                           <label className="border-2 border-dashed border-[#004aad] bg-blue-50/30 hover:bg-blue-50/60 rounded-2xl p-2 flex flex-col items-center justify-center text-center h-32 relative cursor-pointer overflow-hidden transition">
                             <input
                               type="file"
-                              accept="image/*"
+                              accept="image/jpeg,image/png,image/webp"
                               className="hidden"
                               onChange={(e) => handleImageUpload("angle1", e)}
                             />
@@ -669,7 +777,7 @@ export default function SellListingPortalPage() {
                             >
                               <input
                                 type="file"
-                                accept="image/*"
+                                accept="image/jpeg,image/png,image/webp"
                                 className="hidden"
                                 onChange={(e) => handleImageUpload(slot.key, e)}
                               />
@@ -1246,7 +1354,7 @@ export default function SellListingPortalPage() {
                         <div>
                           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
                             <Package className="w-5 h-5 text-[#004aad]" />
-                            <span>1. 1PLACEE B2C Product Identity &amp; External Barcode</span>
+                            <span>Product identity</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
                             Accurate brand naming and standard EAN/UPC barcode mapping ensure seamless single-unit retail sales.
@@ -1259,8 +1367,8 @@ export default function SellListingPortalPage() {
 
                       {/* Product Title */}
                       <div>
-                        <label className="text-xs font-black text-slate-700 block mb-1">
-                          Product Title / Name (1PLACEE format: [Brand] + [Feature] + [Material] + [Type]) *
+                        <label className="text-sm font-semibold text-slate-700 block mb-1">
+                          Product title *
                         </label>
                         <input
                           type="text"
@@ -1274,7 +1382,7 @@ export default function SellListingPortalPage() {
                       {/* Brand Name & Barcode (EAN / UPC / HSN) */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                         <div>
-                          <label className="text-xs font-black text-slate-700 block mb-1">
+                          <label className="text-sm font-semibold text-slate-700 block mb-1">
                             Brand Name *
                           </label>
                           <input
@@ -1286,7 +1394,7 @@ export default function SellListingPortalPage() {
                         </div>
 
                         <div>
-                          <label className="text-xs font-black text-slate-700 block mb-1">
+                          <label className="text-sm font-semibold text-slate-700 block mb-1">
                             External Product ID Type *
                           </label>
                           <select
@@ -1302,7 +1410,7 @@ export default function SellListingPortalPage() {
                         </div>
 
                         <div>
-                          <label className="text-xs font-black text-slate-700 block mb-1">
+                          <label className="text-sm font-semibold text-slate-700 block mb-1">
                             Barcode / External ID Value *
                           </label>
                           <input
@@ -1317,19 +1425,24 @@ export default function SellListingPortalPage() {
                       {/* Browse Node Category & HSN Code */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="text-xs font-black text-slate-700 block mb-1">
-                            1PLACEE Recommended Browse Node Category *
+                          <label htmlFor="b2c-listing-category" className="mb-1 block text-xs font-bold text-slate-700">
+                            Product category *
                           </label>
-                          <input
-                            type="text"
-                            value="Home & Kitchen > Furniture > Home Office Furniture > Desks & Workstations"
-                            readOnly
-                            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-medium"
-                          />
+                          <input id="b2c-listing-category" type="text" list="b2c-category-suggestions" required maxLength={150}
+                            value={category} onChange={(event) => setCategory(event.target.value)}
+                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-teal-700" />
+                          <datalist id="b2c-category-suggestions">
+                            <option value="Electronics > Audio > Earbuds" />
+                            <option value="Electronics > Audio > Headphones" />
+                            <option value="Electronics > Audio > Speakers" />
+                            <option value="Home &amp; Kitchen > Furniture > Desks" />
+                            <option value="Home &amp; Kitchen > Cookware" />
+                          </datalist>
+                          <p className="mt-1 text-xs text-slate-600">Choose the most specific category for the product. It sets the suggested specifications and where the listing can appear in similar products.</p>
                         </div>
 
                         <div>
-                          <label className="text-xs font-black text-slate-700 block mb-1">
+                          <label className="text-sm font-semibold text-slate-700 block mb-1">
                             HSN Code (GST Classification) *
                           </label>
                           <input
@@ -1381,7 +1494,7 @@ export default function SellListingPortalPage() {
 
                       {/* 5 Bullet Points */}
                       <div className="space-y-3">
-                        <label className="text-xs font-black text-slate-700 block">
+                        <label className="text-sm font-semibold text-slate-700 block">
                           Key Product Features / Bullet Points (Top Highlights) *
                         </label>
                         {bulletPoints.map((bp, i) => (
@@ -1423,7 +1536,7 @@ export default function SellListingPortalPage() {
 
                       {/* Product Description */}
                       <div className="pt-4 border-t border-slate-100">
-                        <label className="text-xs font-black text-slate-700 block mb-1">
+                        <label className="text-sm font-semibold text-slate-700 block mb-1">
                           Product Full Description / A+ Story *
                         </label>
                         <textarea
@@ -1434,20 +1547,14 @@ export default function SellListingPortalPage() {
                         />
                       </div>
 
-                      {/* Amazon B2C Product Images Upload (Up to 6 images with MAIN) */}
+                      {/* B2C product image gallery */}
                       <div className="pt-4 border-t border-slate-100">
-                        <label className="text-xs font-black text-slate-700 block mb-1">
-                          Product Images (Amazon Main + Multi-Angle Gallery) *
+                        <label className="text-sm font-semibold text-slate-700 block mb-1">
+                          Product photos *
                         </label>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 pt-2">
-                          {[
-                            { key: "b2c_main", lbl: "MAIN Image", isMain: true },
-                            { key: "b2c_2", lbl: "Side View", isMain: false },
-                            { key: "b2c_3", lbl: "Dimensions", isMain: false },
-                            { key: "b2c_4", lbl: "In-Use / Lifestyle", isMain: false },
-                            { key: "b2c_5", lbl: "Close-Up Detail", isMain: false },
-                            { key: "b2c_6", lbl: "Box & Contents", isMain: false },
-                          ].map((slot, idx) => (
+                        <p className="mb-3 text-sm leading-5 text-slate-600">Add a clear main photo first, then different angles or close-ups. Use JPEG, PNG, or WebP up to 2 MB each.</p>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
+                          {B2C_IMAGE_SLOTS.map((slot, idx) => (
                             <label
                               key={slot.key}
                               className={`border-dashed rounded-2xl p-2 flex flex-col items-center justify-center text-center h-32 cursor-pointer transition relative overflow-hidden ${
@@ -1458,7 +1565,7 @@ export default function SellListingPortalPage() {
                             >
                               <input
                                 type="file"
-                                accept="image/*"
+                                accept="image/jpeg,image/png,image/webp"
                                 className="hidden"
                                 onChange={(e) => handleImageUpload(slot.key, e)}
                               />
@@ -1497,6 +1604,16 @@ export default function SellListingPortalPage() {
                           ))}
                         </div>
                       </div>
+                      <fieldset className="rounded-xl border border-blue-100 bg-blue-50/50 p-4 text-sm">
+                        <legend className="font-semibold">Colour variants (optional)</legend>
+                        <p>Publish each colour with its own SKU, photos, price and stock. Use the same brand, category and product group for all colours.</p>
+                        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                          <label>Product group<input className="mt-1 block w-full rounded-lg border bg-white p-3" maxLength={60} value={family} onChange={e => setFamily(e.target.value)} placeholder="e.g. Wave Mini" /></label>
+                          <label>Colour for this SKU<input className="mt-1 block w-full rounded-lg border bg-white p-3" maxLength={40} value={colour} onChange={e => setColour(e.target.value)} placeholder="e.g. Pearl white" /></label>
+                        </div>
+                      </fieldset>
+                      <ProductPresentationFields value={presentation} category={category} onChange={setPresentation}
+                        images={B2C_IMAGE_SLOTS.filter(({ key }) => uploadedImages[key]).map(({ key, lbl }) => ({ key, label: lbl }))} />
                     </div>
                   )}
 
@@ -1592,7 +1709,7 @@ export default function SellListingPortalPage() {
                       {/* Variation SKU Matrix */}
                       {hasVariations && (
                         <div className="pt-4 border-t border-slate-100 space-y-3">
-                          <label className="text-xs font-black text-slate-700 block">
+                          <label className="text-sm font-semibold text-slate-700 block">
                             Child Variation Matrix (Color / Material):
                           </label>
                           <div className="overflow-x-auto border border-slate-200 rounded-2xl">
@@ -1632,7 +1749,7 @@ export default function SellListingPortalPage() {
                             <span>4. Dual-Marketplace Pricing &amp; GST Input Tax Credit (ITC) Benefit</span>
                           </h2>
                           <p className="text-xs text-slate-500 mt-1">
-                            Published simultaneously on <strong>1PLACEE Retail</strong> (Original inclusive price) and <strong>1PLACEE-BUSINESS</strong> (Automated GST deduction for verified business buyers).
+                            Published simultaneously on <strong>1PLACEE Retail</strong> (Original inclusive price) and <strong>1PLACEE-BUSINESS</strong> (GST-inclusive and GST-exclusive pricing).
                           </p>
                         </div>
                         <span className="text-xs font-black text-[#004aad] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
@@ -1643,7 +1760,7 @@ export default function SellListingPortalPage() {
                       {/* Primary Price Input */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                         <div>
-                          <label className="text-xs font-black text-slate-700 block mb-1">
+                          <label className="text-sm font-semibold text-slate-700 block mb-1">
                             Maximum Retail Price (MRP ₹) *
                           </label>
                           <input
@@ -1655,7 +1772,7 @@ export default function SellListingPortalPage() {
                         </div>
 
                         <div>
-                          <label className="text-xs font-black text-slate-700 block mb-1">
+                          <label className="text-sm font-semibold text-slate-700 block mb-1">
                             1PLACEE Selling Price (Consumer Incl. GST) *
                           </label>
                           <input
@@ -1667,7 +1784,7 @@ export default function SellListingPortalPage() {
                         </div>
 
                         <div>
-                          <label className="text-xs font-black text-slate-700 block mb-1">
+                          <label className="text-sm font-semibold text-slate-700 block mb-1">
                             Applicable GST Rate (%) *
                           </label>
                           <select
@@ -1732,16 +1849,16 @@ export default function SellListingPortalPage() {
                               </span>
                             </div>
                             <span className="text-[11px] text-emerald-700 font-medium block mt-1">
-                              Effective cost to business buyer after claiming {gstRate}% GST Input Tax Credit.
+                              Product price before {gstRate}% GST.
                             </span>
                             <div className="mt-3 pt-3 border-t border-slate-100 text-[11px] space-y-1">
                               <div className="flex justify-between text-slate-600">
                                 <span>GST Invoice Tax Amount:</span>
-                                <strong>₹{b2cGstSavings} ({gstRate}%)</strong>
+                                <strong>₹{b2cTaxAmount} ({gstRate}%)</strong>
                               </div>
                               <div className="flex justify-between text-emerald-700 font-black">
                                 <span>Total Savings per unit:</span>
-                                <span>Save ₹{b2cGstSavings}</span>
+                                <span>Save ₹{b2cTaxAmount}</span>
                               </div>
                             </div>
                           </div>
@@ -1771,7 +1888,7 @@ export default function SellListingPortalPage() {
                       {/* Stock & SKU */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="text-xs font-black text-slate-700 block mb-1">
+                          <label className="text-sm font-semibold text-slate-700 block mb-1">
                             Merchant SKU (Stock Keeping Unit) *
                           </label>
                           <input
@@ -1783,7 +1900,7 @@ export default function SellListingPortalPage() {
                         </div>
 
                         <div>
-                          <label className="text-xs font-black text-slate-700 block mb-1">
+                          <label className="text-sm font-semibold text-slate-700 block mb-1">
                             Available Inventory Stock (Units) *
                           </label>
                           <input
@@ -1797,7 +1914,7 @@ export default function SellListingPortalPage() {
 
                       {/* Fulfillment Method Selection */}
                       <div className="space-y-3">
-                        <label className="text-xs font-black text-slate-700 block">
+                        <label className="text-sm font-semibold text-slate-700 block">
                           Fulfillment Delivery Channel:
                         </label>
 
@@ -1840,7 +1957,7 @@ export default function SellListingPortalPage() {
                             />
                             <div>
                               <span className="text-xs font-black text-slate-900 block">
-                                1PLACEE Prime Fulfillment (FBA Warehouse)
+                                1PLACEE Warehouse Fulfillment
                               </span>
                               <span className="text-[11px] text-slate-500 leading-tight block mt-0.5">
                                 Ship inventory in bulk to 1PLACEE automated fulfillment center. We handle fast 24-hr dispatch and customer support.
@@ -1892,13 +2009,14 @@ export default function SellListingPortalPage() {
                   ) : (
                     <button
                       key="publish-submit-btn"
+                      disabled={publishing}
                       type="submit"
                       style={{ backgroundColor: "#fbbf24", color: "#0f172a" }}
                       className="px-8 py-3 rounded-xl font-black text-sm transition shadow-lg flex items-center gap-2 cursor-pointer active:scale-98"
                     >
                       <Store className="w-5 h-5" />
                       <span>
-                        Publish {activeChannel === "B2B" ? "B2B Wholesale Listing" : "B2C Dual Listing"}
+                        {publishing ? "Publishing..." : activeChannel === "B2B" ? "Publish B2B Wholesale Listing" : "Publish B2C to Both Stores"}
                       </span>
                     </button>
                   )}

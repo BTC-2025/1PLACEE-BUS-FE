@@ -1,6 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { formatPrice, listingHref, listingImage, type SellerListing } from "@/lib/sellerListing";
+import { useBusinessShopping } from "@/stores/businessShopping";
+
 import Link from "next/link";
 import { BusinessNavbar } from "@/components/BusinessNavbar";
 import { BusinessFooter } from "@/components/BusinessFooter";
@@ -25,6 +28,9 @@ import {
 
 export default function CartPage() {
   const [activeMode, setActiveMode] = useState<"B2B" | "B2C">("B2B");
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("mode") === "b2c") setActiveMode("B2C");
+  }, []);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   // B2B Direct Order State
@@ -33,7 +39,10 @@ export default function CartPage() {
   const [showPriceTier, setShowPriceTier] = useState(false);
 
   // B2C Cart State (Image 3)
-  const [b2cItems, setB2cItems] = useState([
+  const [sampleItems, setSampleItems] = useState<Array<{
+    id: string; title: string; image: string; variant: string; price: number; originalPrice: number;
+    discount: string; qty: number; checked: boolean; stockNote: string; listing?: SellerListing;
+  }>>([
     {
       id: "adidas-grand-court",
       title: "Adidas - Grand Court Alpha Shoes",
@@ -47,6 +56,28 @@ export default function CartPage() {
       stockNote: "Only 3 left in stock - order soon",
     },
   ]);
+
+  const sellerCart = useBusinessShopping((state) => state.cart);
+  const setSellerCart = useBusinessShopping((state) => state.setCart);
+  const b2cItems = [...sampleItems, ...sellerCart.map(({ listing, quantity, checked }) => ({
+    id: listing.id,
+    title: listing.title,
+    image: listing.imageCount ? listingImage(listing.id) : "",
+    variant: listing.category,
+    price: listing.inclusivePaise / 100,
+    originalPrice: (listing.originalPaise ?? listing.inclusivePaise) / 100,
+    discount: "",
+    qty: quantity,
+    checked,
+    stockNote: listing.stock ? "In stock" : "Out of stock",
+    listing,
+  }))];
+  const setB2cItems = (items: typeof b2cItems) => {
+    setSampleItems(items.filter((item) => !item.listing));
+    setSellerCart(items.flatMap(({ listing, qty, checked }) => listing
+      ? [{ listing, quantity: Math.min(qty, listing.stock), checked }]
+      : []));
+  };
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -63,7 +94,8 @@ export default function CartPage() {
   const b2cSubtotal = b2cItems
     .filter((i) => i.checked)
     .reduce((acc, i) => acc + i.price * i.qty, 0);
-  const b2cGstSavings = Math.round((b2cSubtotal - b2cSubtotal / 1.18) * 100) / 100;
+  const b2cGst = b2cItems.filter((item) => item.checked).reduce((total, item) => total +
+    (item.listing ? item.listing.inclusivePaise - item.listing.exclusivePaise : Math.round((item.price - item.price / 1.18) * 100)) * item.qty, 0);
 
   return (
     <div className="min-h-screen bg-[#f8fafc] flex flex-col font-sans text-slate-800">
@@ -362,9 +394,9 @@ export default function CartPage() {
                               type="button"
                               onClick={() =>
                                 setB2cItems(
-                                  b2cItems.map((x) =>
+                                  b2cItems.filter((x) => x.id !== item.id || x.qty > 1).map((x) =>
                                     x.id === item.id
-                                      ? { ...x, qty: Math.max(1, x.qty - 1) }
+                                      ? { ...x, qty: x.qty - 1 }
                                       : x
                                   )
                                 )
@@ -380,6 +412,7 @@ export default function CartPage() {
                             <span className="font-black text-slate-900">{item.qty}</span>
                             <button
                               type="button"
+                              disabled={Boolean(item.listing && item.qty >= item.listing.stock)}
                               onClick={() =>
                                 setB2cItems(
                                   b2cItems.map((x) =>
@@ -398,12 +431,12 @@ export default function CartPage() {
                       {/* Middle Details */}
                       <div style={{ flex: "1 1 260px", minWidth: 0 }} className="space-y-1.5">
                         <h3 className="text-sm sm:text-base font-black text-slate-900">
-                          {item.title}
+                          {item.listing ? <Link href={listingHref(item.id)} className="hover:underline">{item.title}</Link> : item.title}
                         </h3>
                         <span className="inline-block text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-lg border border-slate-200">
                           {item.variant}
                         </span>
-                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                        {!item.listing && <><div className="flex flex-wrap items-center gap-2 text-xs">
                           <span className="text-slate-600 font-semibold">Get it</span>
                           <span className="bg-amber-100 text-amber-900 font-black px-2 py-0.5 rounded">
                             Tomorrow
@@ -424,7 +457,7 @@ export default function CartPage() {
                           <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
                             Extra 10% off
                           </span>
-                        </div>
+                        </div></>}
                         <span className="text-[11px] font-bold text-amber-700 block">
                           • {item.stockNote}
                         </span>
@@ -448,12 +481,13 @@ export default function CartPage() {
                           <div className="text-lg sm:text-xl font-black text-slate-900">
                             ₹{(item.price * item.qty).toLocaleString("en-IN")}
                           </div>
-                          <div className="text-xs font-bold text-emerald-600">
+                          {item.originalPrice > item.price && (<div className="text-xs font-bold text-emerald-600">
                             {item.discount}{" "}
                             <span className="text-slate-400 line-through font-normal">
                               ₹{(item.originalPrice * item.qty).toLocaleString("en-IN")}
                             </span>
-                          </div>
+                          </div>)}
+                          {item.listing && <p className="text-xs text-slate-600">{formatPrice(item.listing.exclusivePaise * item.qty)} excl. GST</p>}
                         </div>
                       </div>
                     </div>
@@ -478,8 +512,8 @@ export default function CartPage() {
                   </strong>
                 </div>
                 <div className="flex justify-between text-emerald-700 font-bold">
-                  <span>1PLACEE-BUS GST ITC Savings</span>
-                  <span>- ₹{b2cGstSavings}</span>
+                  <span>GST included</span>
+                  <span>{formatPrice(b2cGst)}</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>Express Delivery</span>
@@ -493,7 +527,14 @@ export default function CartPage() {
 
               <button
                 type="button"
-                onClick={() => showToast("Proceeding to B2C Express Checkout")}
+                onClick={() => {
+                  const lines = sellerCart.filter(item => item.checked).map(item => ({ id: item.listing.id, quantity: item.quantity }));
+                  if (!lines.length || lines.length !== b2cItems.filter(item => item.checked).length) {
+                    showToast("Select published seller listings only to check out.");
+                    return;
+                  }
+                  location.assign("/checkout?cart=1&items=" + encodeURIComponent(JSON.stringify(lines)));
+                }}
                 style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                 className="w-full py-3 rounded-full text-xs font-black shadow-md hover:opacity-95 cursor-pointer transition"
               >

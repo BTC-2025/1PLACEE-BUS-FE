@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { LocalCatalog } from "@/components/admin/LocalCatalog";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { useAdminConsoleStore } from "@/stores/adminConsoleStore";
 import { PackageSearch, CheckCircle2, Ban, AlertOctagon } from "lucide-react";
@@ -11,6 +12,7 @@ export default function AdminCatalogPage() {
   return (
     <AdminShell>
       <div className="space-y-4">
+        <LocalCatalog />
         <div>
           <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
             <PackageSearch className="w-5 h-5 text-[#004aad]" />

@@ -1,6 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { formatPrice, listingHref, listingImage, type SellerListing } from "@/lib/sellerListing";
+import { useBusinessShopping } from "@/stores/businessShopping";
+
 import Link from "next/link";
 import { BusinessNavbar } from "@/components/BusinessNavbar";
 import { BusinessFooter } from "@/components/BusinessFooter";
@@ -37,6 +40,7 @@ interface B2BFavItem {
 }
 
 interface B2CFavItem {
+  listing?: SellerListing;
   id: string;
   title: string;
   image: string;
@@ -117,7 +121,21 @@ export default function WishlistPage() {
   const [b2bTab, setB2bTab] = useState<"products" | "suppliers">("products");
   const [b2bListFilter, setB2bListFilter] = useState<"all" | "ungrouped">("all");
   const [b2bFavs, setB2bFavs] = useState<B2BFavItem[]>(INITIAL_B2B_FAVS);
-  const [b2cFavs, setB2cFavs] = useState<B2CFavItem[]>(INITIAL_B2C_FAVS);
+  const [sampleFavs, setSampleFavs] = useState<B2CFavItem[]>(INITIAL_B2C_FAVS);
+  const wishlist = useBusinessShopping((state) => state.wishlist);
+  const toggleWishlist = useBusinessShopping((state) => state.toggleWishlist);
+  const addToCart = useBusinessShopping((state) => state.addToCart);
+  const b2cFavs: B2CFavItem[] = [...sampleFavs, ...wishlist.map((listing) => ({
+    listing, id: listing.id, title: listing.title, variant: listing.category,
+    image: listing.imageCount ? listingImage(listing.id) : "",
+    price: formatPrice(listing.inclusivePaise) + " incl. GST",
+    originalPrice: listing.originalPaise ? formatPrice(listing.originalPaise) : "",
+    discount: "",
+    stockNote: listing.stock ? "In stock" : "Out of stock",
+  }))];
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("mode") === "b2c") setActiveMode("B2C");
+  }, []);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -460,12 +478,12 @@ export default function WishlistPage() {
                       {/* Details */}
                       <div style={{ flex: 1, minWidth: 0 }} className="space-y-1">
                         <h3 className="text-xs sm:text-sm font-black text-slate-900 leading-snug line-clamp-2">
-                          {item.title}
+                          {item.listing ? <Link href={listingHref(item.id)} className="hover:underline">{item.title}</Link> : item.title}
                         </h3>
                         <span className="inline-block text-[10px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200">
                           {item.variant}
                         </span>
-                        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                        {!item.listing && <><div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                           <span className="text-slate-600 font-semibold">Get it</span>
                           <span className="bg-amber-100 text-amber-900 font-black px-1.5 py-0.5 rounded">
                             Tomorrow
@@ -482,7 +500,7 @@ export default function WishlistPage() {
                           <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
                             Extra 10% off
                           </span>
-                        </div>
+                        </div></>}
                         <span className="text-[10px] font-bold text-amber-700 block">
                           • {item.stockNote}
                         </span>
@@ -504,6 +522,7 @@ export default function WishlistPage() {
                         <div className="text-base sm:text-lg font-black text-slate-900 leading-tight">
                           {item.price}
                         </div>
+                        {item.listing && <p className="text-xs text-slate-600">{formatPrice(item.listing.exclusivePaise)} excl. GST</p>}
                         <div className="text-[11px] font-bold text-emerald-600">
                           {item.discount}{" "}
                           <span className="text-slate-400 line-through font-normal">
@@ -516,7 +535,8 @@ export default function WishlistPage() {
                         <button
                           type="button"
                           onClick={() => {
-                            setB2cFavs(b2cFavs.filter((f) => f.id !== item.id));
+                            if (item.listing) toggleWishlist(item.listing);
+                            else setSampleFavs(sampleFavs.filter((f) => f.id !== item.id));
                             showToast("Removed from B2C Wishlist");
                           }}
                           title="Delete item"
@@ -528,7 +548,11 @@ export default function WishlistPage() {
 
                         <button
                           type="button"
-                          onClick={() => showToast(`Added "${item.title}" to Cart`)}
+                          disabled={Boolean(item.listing && !item.listing.stock)}
+                          onClick={() => {
+                            if (item.listing) addToCart(item.listing);
+                            showToast("Added to Cart");
+                          }}
                           style={{ backgroundColor: "#004aad", color: "#ffffff" }}
                           className="px-3.5 py-2 rounded-lg text-xs font-black flex items-center gap-1.5 shadow-sm hover:opacity-95 cursor-pointer transition"
                         >

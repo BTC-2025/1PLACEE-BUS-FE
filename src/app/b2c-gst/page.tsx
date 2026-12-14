@@ -1,5 +1,7 @@
 "use client";
 
+import { SellerCatalog } from "@/components/SellerCatalog";
+
 import React from "react";
 import dynamic from "next/dynamic";
 import { BusinessNavbar } from "@/components/BusinessNavbar";
@@ -91,6 +93,7 @@ export default function B2CGstPage() {
 
         {/* 3. Main B2C Consumer Product Sections wrapped in responsive container */}
         <div className="w-full px-2 sm:px-3.5 max-w-[1500px] mx-auto space-y-4 mt-2">
+          <SellerCatalog />
           {/* 5-Card Banner Carousel with Left/Right Arrows directly below Hero Banner */}
           <B2CHeroValueCarousel />
 
